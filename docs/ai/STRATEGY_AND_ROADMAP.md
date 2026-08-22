@@ -1,0 +1,195 @@
+# biohub-claude — 統合戦略・ロードマップ (STRATEGY_AND_ROADMAP)
+
+> **1枚で読める真実源。** これは機械可読の `docs/ai/experiment_ledger.jsonl`（110エントリ）とは別に、
+> 人間が「今どこにいて・何が確定して・次に何をするか」を一読で把握するための統合記録である。
+> 数値・結論はすべて台帳(ledger) と `docs/ai/sot-*.md` を正とし、両者に矛盾があれば**台帳を正**とする。
+>
+> - 初版作成: **2026-08-22**（SOT-3027, cycle 8 時点）
+> - champion config: `champion/config.json` sha256 `f2b107674d870cfd8e1b667a5d487b15b994382f9de0e9c3bc66a0c05b6522fc`
+> - このドキュメントは**文書化のみ**。champion 不変・Kaggle 提出なし。
+
+---
+
+## 0. コンペの性質・制約・評価指標
+
+- **コンペ**: `biohub-cell-tracking-during-development`（Chan Zuckerberg Biohub / royerlab 3D 細胞トラッキング）。
+  提出は **Notebook (Code) コンペ**限定 — 生の `submission.csv` アップロードは HTTP 400
+  *"only accepts Submissions from Notebooks"* で拒否される（SOT-3020 で実証）。
+- **教師(GT)非提供**: 配布されるのは **test zarr のみ**で、train 動画も GT アノテーションも与えられない。
+  → 本コンペは本質的に **「学習検出器で勝つ競技」**。公開LB上位40本すべてが学習検出器で、
+  **純クラシカル(古典)手法は0本**（SOT-2930 で公開ノートを走査確認）。
+- **自己制約 vs コンペ制約**:
+  - コンペ制約 = オフライン提出（internet off）。**GPU 使用は許可**されている。
+  - 「no-GPU-weights / pure numpy」は当初の**自己制約**であって、コンペのルールではない。
+    SOT-3011/3020 で、offline wheels + torch + 同梱重み + SCIP ILP + GPU が
+    提出カーネル内で**完走可能**であることを実証済み（自己制約は緩められる）。
+- **評価指標** (royerlab):
+  `score = adjusted_edge_jaccard + 0.1 · division_jaccard`
+  - 主KPI は `adjusted_edge_jaccard`（`micro_adj`）。`division_jaccard` は 0.1 の従属項で、
+    現champion では実質 0.0（分裂軸は SOT-2762/2818 等で全 REJECTED）。
+  - 公式 scorer は SOT-2995 で自作 clean-room 実装と**byte-exact 一致**を確認済み
+    （`tracksdata` git + `--no-deps`、TrackingGraph→RustWorkXGraph in-memory 変換で乖離0）。
+- **締切**: `deadline_utc = 2026-09-29T23:59Z`（初版時点で約5週間先＝explore フェーズ）。
+
+---
+
+## 1. 現状サマリ
+
+- **champion**: `detect-link-dog-v4-shorttrack-motion-gain1`
+  （SOT-2909 cycle-3 で two-signal ゲート発火により昇格）
+  - leak-free CV `micro_adj` = **0.6760**
+  - 実LB public = **0.626**（記録上の最新・reserve probe 55662947 が公式 public 0.626 を取得し
+    直前champion 0.624 を上回ったことが昇格根拠）
+  - config sha256 = `f2b1076…6522fc`
+  - 中身: 古典 DoG 検出（byte 固定）＋ SOT-2864 ARGUS 風 motion-model 予測位置 LAP linking
+    （`motion_model_link=true, motion_smooth_sigma=15.0µm, motion_gain=1.0, min_track_length=4`）。
+    Pure numpy/scipy・CPU・offline・no-weights・決定論的。
+- **アプローチ別 best（同一 leak-free CV `micro_adj`）**:
+
+  | アプローチ | best `micro_adj` | 種別 | 出典 |
+  | --- | --- | --- | --- |
+  | 古典 (DoG 検出 + motion-link) | **0.6760** | 実champion・leak-free | SOT-2909 |
+  | 自前学習 3D U-Net 検出器 | **0.6217** | **真の leak-free**（leave-one-LINEAGE-out）・学習不足 | SOT-2993 |
+  | 公開重み pipe（wholesale, ILP link） | 0.8081 | **train汚染の楽観上界**（leak-free でない） | SOT-3011 |
+  | 学習検出 substrate + 古典 link (hybrid) | 0.8305–0.8344 @thr0.99 | **train汚染の楽観上界** | SOT-3012 |
+
+- **実LB順位**: 圏外（首位 public = **0.958**、champion 0.626 とのギャップ ≈ 0.332）。
+  `docs/ai/kaggle/leaderboard-rank.jsonl`（control-plane 側）で日次観測。
+- **最終更新**: 2026-08-22（cycle 8、SOT-3020 まで）。
+
+> ⚠️ **≈0.81 の解釈に関する重要な注意**:
+> SOT-3011/3012 の ≈0.81 は**内部 leak-free CV 上ではあるが train 汚染**した値である
+> — released split_0 重みが**4つの CV family をまさに学習データとして含む**ため、
+> これらは**楽観上界(optimistic upper bound)**であって、真の leak-free スコアではない。
+> 真の leave-one-LINEAGE-out leak-free は自前学習の **0.6217**（SOT-2993）である。
+> 「学習検出が hidden test へ本当に転移するか」を確かめる**唯一の非汚染信号は実 public LB**であり、
+> それは **§2(D) の SOT-3020 live probe でまだ確定していない**（下記）。
+
+---
+
+## 2. 試行錯誤の履歴と結果（フェーズ別）
+
+### (A) 古典期 — cycle2〜6：DoG 検出 + linking の各レバー → **density-mix 壁**で 0.676 頭打ち
+
+古典 DoG 検出と linking のあらゆるレバーを同一シード leak-free A/B で試したが、いずれも
+**4/4 per-dataset 非退行ゲート**を通せず 0.676 が天井になった。壁の本質は
+**dense (6bba) vs sparse (44b6) family の混在**：dense を上げる操作が sparse を割る（またはその逆）。
+
+- 検出系 REJECTED: SOT-2774 multiscale-DoG / SOT-2776 quantile-norm / SOT-2775 watershed /
+  SOT-2793 hessian-blobness / SOT-2791 local-MAD / SOT-2792 density-split /
+  SOT-2873 recall-recovery / SOT-2884 hypothesis-select /
+  SOT-3014 sub-voxel centroid refine（dense のみ +0.0138 だが sparse 微退行で 4/4 不成立）。
+  → **単一 global 検出動作点が sparse family に不適合**（SOT-2921/2923 の壁）。
+- linking 系 REJECTED: SOT-2762 division-aware（fork FP 損）/ SOT-2763 gap-closing（公式 edge metric 非連続破棄）/
+  SOT-2818 division-overlay / SOT-2829 appearance-descriptor / SOT-2830 global min-cost-flow
+  （唯一 +0.0022 非退行だが family-mix-sensitive）。
+- **唯一の成功** = SOT-2864 motion-model link（gain=1.0）→ two-signal ゲート発火で現 champion に昇格
+  (0.6649→0.6760, 4/4 非退行, public 0.624→0.626)。
+
+### (B) 型E パラダイム移行 — cycle7〜8：学習検出器へ転換
+
+古典が構造的に頭打ち（公開上位が全て学習）と判断し、**学習検出器**を主軸に据えた。
+
+- **SOT-2993 自前学習 3D U-Net 検出器**（masked sparse loss, オフライン重み同梱）:
+  真の leave-one-LINEAGE-out leak-free = **0.6217**。masked loss は PU 汚染を機構的に解消し、
+  古典 champion に肉薄したが `0.6217 < 0.6760` で全 family 退行 REJECT。
+  → **「学習検出の敗北」ではなく「学習不足（GT 非提供ゆえ収束不足）」**の失敗。
+- **SOT-3011 公開重み wholesale**（released split_0, TemporalUNet3D 検出 + SimpleNodeTransformer + ILP）:
+  内部 CV ILP **0.8081**（+0.1321）— **学習 pipe が初めて古典の集計天井を超えた**。
+  しかし sparse 44b6 両 family が退行（greedy 44b6_0113de3b −0.0437 / 0b24845f −0.1113）し 4/4 ゲート不成立 REJECT。
+  exec互換 = **PORTABLE 実証**（offline wheels + SCIP + GPU 完走）。**ただし train 汚染の楽観上界**。
+- **SOT-3012 学習検出 substrate のみ × 古典 motion-link (hybrid)**:
+  検出レバー単独を切り分け。best thr=0.999 で micro 0.676→**0.8305**、3/4 family 改善で
+  **唯一 44b6_0b24845f のみ −0.0201 退行**。古典 min_track_length=4 + motion-link が
+  wholesale の疎 family 過検出を回収 → **上げ幅の正体は「検出 substrate」**であることを因果確証。
+  壁 = **単一 global 検出動作点が 44b6_0b24845f 1 family に不適**。同じく train 汚染上界。
+- **SOT-2994 学習 cross-attention edge linking**（SimpleNodeTransformer 移植）:
+  gain なし・4/4 非退行全滅 → **linking 軸は3度目の飽和確証**。伸び代は検出側にあると確定。
+
+### (C) 汚染監査 — SOT-3015：leak-free CV の堅牢化（transfer-trust, PROMOTED）
+
+学習候補を判定するには**学習側の holdout 規律**が必須。SOT-2993 の leave-one-VIDEO-out は
+同一 embryo の兄弟動画で学習してしまう（same-lineage soft leak）。**真の leak-free =
+leave-one-LINEAGE-out**（全 44b6 / 全 6bba を各 fold で完全に hold）。
+provenance verdict: SOT-3011 released 重み(0.8081)=optimistic_upper_bound /
+SOT-2993 leave-one-video-out(0.6217)=optimistic_upper_bound /
+leave-one-LINEAGE-out retrain のみ=leak_free_retrained/promotable。
+**0.62→0.81 のスプレッド＝汚染+収束ギャップ**。成果物 = `eval/leak_audit.py`（12 tests, data-free）。
+
+### (D) 実LB 転移の切り分け — SOT-3020：learned-detect live probe（**未確定・PENDING**）
+
+内部 CV の 0.81 が「train 汚染で高いだけ」か「本当に転移する」かを決める唯一の手段は実 public LB。
+SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
+（kernel `sota1111/biohub-claude-learned-probe-sot-3020` v1, submission ref **55694001**, 2026-08-22 15:21 UTC）。
+
+- **読み方ルール**: 実 public ≈0.62 ⇒ 内部の跳ねは汚染・学習検出はそのままでは転移しない /
+  実 public 0.8-class ⇒ 学習検出は**転移**し path A に大きな伸び代がある。
+- **現状 = PENDING（未確定）**: 重い CTC-style metric が過検出 ~168,630-node / 15.5MB submission を
+  非常に遅く採点しており、最終記録時点で **>2.5h PENDING のまま公開スコア未取得**。
+  ゲートの冪等 deferred-capture が次 improve slot で COMPLETE 化した瞬間に数値を記録する設計。
+  → **「学習検出が実 test へ転移するか」はこの初版時点でまだ公開 LB で確証されていない。**
+  （記録上の biohub-claude public best は依然 champion の **0.626**。）
+
+---
+
+## 3. 確定した結論
+
+1. **古典は 0.676 天井**。density-mix 壁（単一 global 検出動作点が sparse/dense 両立不能）により
+   4/4 非退行を通せない。公開上位40本すべて学習検出・純 classical 0本という外部事実とも整合。
+2. **勝ち筋は「学習検出 substrate」**。linking は3度飽和（SOT-2841/2870/2994）、伸び代は検出側。
+   SOT-3012 で「上げ幅の正体は検出 substrate」を因果的に切り分け済み。
+3. **≈0.81 は借り物の公開重みの楽観上界であり、真の実力ではない**。
+   我々の**自前学習は 0.6217 止まり（GT 非提供ゆえの学習不足）**。
+   律速＝**外部 GT を使った本格的な自前学習**（借り物なしで再現できる leak-free スコア）。
+4. **転移の公開 LB 確証は保留**（SOT-3020 PENDING）。path A に進みつつ、この probe 結果を
+   次サイクルで必ず回収し、0.62-class なら汚染確定・0.8-class なら転移確定として方針を確定する。
+
+---
+
+## 4. 今後の方針（path A・自力）
+
+**方針: 外部 GT で 3D U-Net をきちんと自前学習し、借り物なしで ≥0.81 leak-free を目指す。**
+（`kaggle-private-anchored-two-signal-gate` / 型E paradigm doctrine に沿う。）
+
+- **外部 GT の取得**: Cell Tracking Challenge (CTC) 等の**注釈済み 3D 顕微鏡データ**を学習源にする。
+  これは「配布 GT が無い」制約を、コンペ外の公開注釈データで埋める合法な path A（借り物重みでなく自前学習）。
+- **学習**: released arch/schedule（TemporalUNet3D）を参考に、**外部 GT で収束まで学習**。
+  借り物重みへの依存を断ち、SOT-2993 の「学習不足 0.6217」を収束で押し上げる。
+- **評価**: 判定は必ず **leave-one-LINEAGE-out leak-free CV**（SOT-3015）で行い、
+  train 汚染の楽観上界（SOT-3011/3012 の 0.81）に騙されない。reinforced holdout
+  （lineage/regime no-regression guardrail, SOT-3015/2929）を副ゲートに使う。
+- **4/4 非退行ゲートの残る障壁 = sparse family 44b6 の過検出是正**:
+  per-lineage / regime-conditional な検出動作点（mad_k / peak threshold の family 条件化）、
+  または classical fallback を 44b6 に適用（SOT-3012 の localized wall を閉じる）。
+- **hedge の温存**: 古典 champion **0.676**（byte-frozen, 提出用の安全網）と、
+  参照として公開重み pipe **≈0.81 内部CV**（借り物・提出リスク評価済み）を保持。
+  champion pointer は leak-free で 4/4 を通す真の候補が出るまで動かさない。
+
+### マイルストーン（path A）
+
+1. **[M0] SOT-3020 probe 結果の回収** — PENDING の公開スコアを COMPLETE 化して読む
+   （0.62-class か 0.8-class かで下記の重み付けを確定）。
+2. **[M1] 外部 GT 取得・前処理** — CTC 等の注釈済みデータを biohub の zarr regime に整合させる。
+3. **[M2] 自前学習（収束）** — 外部 GT で 3D U-Net を学習、借り物重み非依存。
+4. **[M3] leak-free 検証** — leave-one-LINEAGE-out CV で真値を測定（目標: 0.6217 を明確に超える）。
+5. **[M4] 44b6 過検出是正 → 4/4 ゲート通過** — per-family/regime 動作点で per-dataset 非退行を成立。
+6. **[M5] 提出（converge フェーズ）** — 決定論ゲート経由で LB 検証し、two-signal ゲートで昇格判断。
+   converge mode（締切近傍）では新軸を開かず、検証済み候補の最終2枠選抜に集中。
+
+---
+
+## 5. 参照
+
+- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（110 エントリ・全軸の result/hypothesis/evidence）
+- **champion**: `champion/config.json`（sha256 `f2b1076…6522fc`）, `champion/README.md`
+- **主要 sot-*.md**:
+  - 学習検出: `sot-2993`（自前学習 0.6217）※本文中では sot-2848/2863 の検出器 A/B も参照
+  - 公開重み wholesale: `sot-3011-royerlab-released-weights-wholesale.md`（内部 0.8081）
+  - 学習検出 substrate × 古典 link: `sot-3012-learned-detection-substrate-classical-link.md`（0.8305–0.8344）
+  - 汚染監査 / leak-free 堅牢化: `sot-3015-cv-trust-learned-candidates.md`（leave-one-LINEAGE-out）
+  - live probe: `sot-3020-learned-detect-live-probe.md`（ref 55694001, PENDING）
+  - 公式 scorer 忠実性: `sot-2995`（byte-exact）/ 公開古典基盤: `sot-2930`
+- **実LB 観測**: `docs/ai/kaggle/leaderboard-rank.jsonl`（control-plane 側, 日次）
+
+> **保守ルール**: 本ファイルは新サイクルの主要な結論確定時に追記更新する。数値は台帳を正とし、
+> 台帳へ追記した軸の要点のみをここへ人間可読で反映する（台帳の全文コピーはしない）。

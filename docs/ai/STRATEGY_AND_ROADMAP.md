@@ -56,7 +56,8 @@
 - **実LB public best = 0.81**（SOT-3020 learned-detect probe が実 public LB を取得。champion 0.626 から跳躍）。
   首位 public = **0.962**、ギャップ ≈ **0.152**（0.332 から縮小）。`docs/ai/kaggle/leaderboard-rank.jsonl`
   observedAt `2026-08-23T00:00:16Z`。**ただし提出物は借り物公開重み pipe であり local champion は不変**（下記）。
-- **最終更新**: 2026-08-23（**cycle 9 親集約 SOT-3031** — path-A 構造独立4方向 D1-D4 全 REJECT・champion 不変・提出なし。壁の正体＝density-regime coverage ＋ 純 operating-point。次軸＝D2-on-CTC-aux-substrate ＋ 外部GT licensing）。
+- **最終更新**: 2026-08-23（**cycle 10 探索 SOT-3041 起案** — explore-first 分解run。**律速だった「出荷可能な外部GT」が primary-source 調査で決定的に解決**（Zenodo 6460303/5942575 CC-BY-4.0 C.elegans胚 3D+t + BBBC050 CC-BY-3.0＝CTC の再配布可analog）。構造独立4方向 E1-E4 を子Issue化（下記 cycle-10 節）。champion 不変・本run提出なし）。
+  - （前回）2026-08-23（**cycle 9 親集約 SOT-3031** — path-A 構造独立4方向 D1-D4 全 REJECT・champion 不変・提出なし。壁の正体＝density-regime coverage ＋ 純 operating-point。次軸＝D2-on-CTC-aux-substrate ＋ 外部GT licensing）。
 
 > ✅ **≈0.81 の解釈 — 実 public LB で確定（2026-08-23）**:
 > SOT-3011/3012 の内部 ≈0.81 は **train 汚染の楽観上界**（released split_0 重みが 4 CV family を学習データに含む）
@@ -134,6 +135,27 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
   (2) train 汚染でCV 数値自体は信用できない ⇒ **champion 化はしない**（rogii 規律・public 単独昇格禁止）。
   0.81 submission は LB 上に**別 fingerprint の hedge/観測点**として残り、local champion（0.626/古典）は不変。
 
+### cycle-10 (SOT-3041) 探索計画 — 律速「出荷可能な外部GT」解決 ＋ 密度適応検出（2026-08-23 起案・結果は集約時に追記）
+
+explore-first / 行き詰まり検知（実LB 圏外で横ばい）。cycle-9 で壁の正体は **density-regime coverage ＋ 純 operating-point** と確定し、D3（CTC外部GT aux）が唯一の正しいレバー（+0.294 無汚染）だが **CTC 非CC-BY・許諾未取得・複製禁止＝出荷不能**が律速だった。cycle-10 は primary-source web 調査（2スレッド・8サブエージェント）でこの律速を**決定的に解決**し、構造独立な 4 方向を子Issue化する（各方向はそれ自身の leak-free CV で評価・現champion 変種にしない）。
+
+- **web 調査の確定事実（出典URLは台帳 SOT-3041 エントリ）**:
+  - **出荷可能な外部GT（再配布可＝offline-bundle可、CTCと違い primary-source で検証）**:
+    `Zenodo 6460303` **CC-BY-4.0**（mskcc-confocal C.elegans **胚 3D+time・full tracks/lineage**＝タスク完全一致・CTC Fluo-N3DH-CE系統の再配布可analog）/ `Zenodo 5942575` **CC-BY-4.0**（C.elegans L1 3D 密instance masks）/ `BBBC050` **CC-BY-3.0 商用可**（mouse胚 3D+time masks・分裂多め）/ `BBBC035` **CC-BY-3.0**（MitoGen合成 3D+t）/ `EmbedSeg` 3D data **CC-BY-4.0**。生成fallback = **MitoGen（GPL）をローカル実行→自前出力を同梱**。
+  - **非出荷（検証済）**: CTC real（unverifiable/制限）/ Cellpose weights **CC-BY-NC** / Allen・OpenCell 独自NC / PlantSeg OSF license=null / CTC-SIM 未検証。
+  - **未着手の可搬手法**: `ultrack` multi-hypothesis ILP linking（royerlab 自前lib・offline CBC/HiGHS solver＝Gurobi不要・bundle可）/ `PAC-MAP` proximity-adjusted heatmap + 学習型 per-cell adaptive-NMS / foreground+contour 2ch / StarDist-3D / NuDetect conformal per-image threshold / TTA。
+  - **公式baseline（royerlab）**: TemporalUNet3D 単ch検出+local-max + SimpleNodeTransformer・**外部データ非使用・sparse supervision・例3ep「収束前」**。コンペdataset は **CC0**（Biohub）。metric = adjusted_edge_jaccard(a=0.1)+0.1·division_jaccard・node match 7µm。
+- **E1【SOT-3042・律速解消/最優先】出荷可能な外部GT aux**: D3(SOT-3039) の mix 実験の aux を CTC → **CC-BY C.elegans胚(Zenodo 6460303/5942575) + BBBC050** に差し替え、leak-free CV で密度coverage修復を再現しつつ **offline-bundle exec-compat** を確認。**初めて昇格可能かつ提出可能な >0.676 leak-free 候補**を狙う（データ軸）。
+- **E2【SOT-3043】PAC-MAP 密度適応検出**: 近傍距離で振幅を変える centroid heatmap ＋ **学習型 per-cell adaptive-NMS**（clean-room 3D U-Net・重みなし）。残差の operating-point/family-mix 壁を**検出器の内部で**解く（SOT-3037 の post-hoc covariate 選択＝観測不能性で REJECT とは別機序）。
+- **E3【SOT-3044】ultrack multi-hypothesis ILP linking**: foreground+contour 2ch substrate 上で、閾値階層＋ILP 時間整合の**同時選択**により単一動作点への commit を回避（royerlab-native・未着手）。RISK: CBC ILP の 3D+t runtime → windowing を早期検証。
+- **E4【SOT-3045・高リスク】per-sequence GT-free 検出品質の観測信号**: 時系列 count 安定性 / track 連続性 / 検出↔linking 自己整合を直接推定し動作点/古典fallback を選択。SOT-3037 が要求した「別軸観測信号」を、**密度固定の外部GT substrate（E1）上で** 再挑戦（新signal＋新substrate＝再試行の新根拠）。
+
+昇格・提出規律は不変（private-anchored 二信号ゲート・public 単独昇格禁止・champion byte-frozen・本 run では Kaggle 提出なし）。**失敗帰属の規律**: rejected は同seed A/B か発火記録つき単独アブレーション必須、無ければ inconclusive 止まり。
+
+#### cycle-10 結果（順次追記）
+
+（子Issue完了後の集約時に追記）
+
 ---
 
 ## 3. 確定した結論
@@ -172,6 +194,8 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
   champion pointer は leak-free で 4/4 を通す真の候補が出るまで動かさない。
 
 **cycle-10 go-forward（cycle-9 集約より確定）**: cycle-9 は density-regime coverage が壁の主因と決定的に確証した（D3 外部GT aux で +0.294）。次は **D2 regime-conditional / per-lineage 検出動作点（＋sparse-44b6 古典fallback）を D3 の CTC-aux substrate の上で**評価する（密度崩壊は D3 で既に解消済 ⇒ 残差は純 operating-point 問題で、D2 単独では非分離だった covariate 前提が変わる）。並行して **外部GT の出荷経路を解く**（CTC 主催者許諾の取得 or CC/再配布可な注釈済み3Dソースの探索）——これが無いと >0.676 の leak-free 候補が出ても提出できない（D3 の promotion-block を恒久解消する律速）。副次: per-sequence 検出品質の GT-free 直接推定（D2 が要求した別軸観測信号）。
+
+**cycle-10 go-forward（SOT-3041 explore で確定・上記「cycle-10 探索計画」節に詳細）**: cycle-9 の律速だった **「外部GT の出荷経路」は解決済**（primary-source 調査で Zenodo 6460303/5942575 CC-BY-4.0 C.elegans胚 3D+t・BBBC050 CC-BY-3.0＝CTC の再配布可analog を確認）。よって M1（外部GT 取得）は「出荷可能ソースへの差し替え」に具体化（E1/SOT-3042）。併せて残差 operating-point 壁を**検出器内部で**解く密度適応検出（E2 PAC-MAP / E3 ultrack ILP）を並行探索し、SOT-3037 の観測不能性を新signal+新substrate で再挑戦（E4）。**M4（44b6 過検出是正）と M2/M3 を、単一 global 動作点に依存しない density-adaptive 定式化で置換する**のが cycle-10 の主眼。
 
 ### マイルストーン（path A）
 
@@ -262,7 +286,7 @@ explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい�
 
 ## 5. 参照
 
-- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（118 エントリ・全軸の result/hypothesis/evidence）
+- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（123 エントリ・全軸の result/hypothesis/evidence）
 - **champion**: `champion/config.json`（sha256 `f2b1076…6522fc`）, `champion/README.md`
 - **主要 sot-*.md**:
   - 学習検出: `sot-2993`（自前学習 0.6217）※本文中では sot-2848/2863 の検出器 A/B も参照

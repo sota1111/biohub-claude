@@ -182,6 +182,25 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
 6. **[M5] 提出（converge フェーズ）** — 決定論ゲート経由で LB 検証し、two-signal ゲートで昇格判断。
    converge mode（締切近傍）では新軸を開かず、検証済み候補の最終2枠選抜に集中。
 
+### cycle-9 (SOT-3031) 探索計画 — path A 全振り（2026-08-23 起案・結果は集約時に追記）
+
+explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい・圏外）。ただし path A は SOT-3020 で
+**公開 LB 転移が確定（public 0.81）**しており、古典 champion の小改変ではなく**学習検出パラダイム内の
+構造独立な 4 方向ポートフォリオ**を子Issue化して探索する（各方向はそれ自身の leak-free CV で評価）。
+
+- **web 調査（実施済み・台帳へ出典記録）**: 公式 royerlab baseline は
+  「released model は**収束前**・より長く学習すれば伸びる」と明記（`royerlab/kaggle-cell-tracking-competition`）。
+  外部 GT = Cell Tracking Challenge の注釈済み 3D 胚データ（Fluo-N3DH-CE / N3DL-DRO / N3DL-TRIF）が合法に利用可能。
+  コンペ公開ノート: `xiaoleilian/biohub-ct-mix-divaug`(学習側 mixup/分裂aug), `kaiwalyaatulraut/*-solution`,
+  `xiaoleilian/biohub-cell-tracking-classical-baseline`。⚠`*metric-hack*` 系は public 過学習疑い＝champion 化禁止。
+- **D1【最有力】自前 TemporalUNet3D を収束学習**（leave-one-LINEAGE-out・借り物重み非依存・GPU）。
+  新根拠: 公式 repo「収束前」明言 + public 0.81 転移確定 ⇒ SOT-2993 の 0.6217（学習不足）を収束で押し上げる。
+- **D2 regime-conditional 検出動作点**で sparse 44b6 過検出を是正（学習検出 substrate 上・SOT-3012 の localized wall を閉じ 3/4→4/4）。
+- **D3 外部 GT（CTC）を補助学習データ**として蒸留（可搬データ・非重み・license を provenance 記録）。
+- **D4 コンペ自身の非hack公開ノートから可搬な学習側手法（div-aug/mixup）+ CV設計**を移植（provenance ゲート）。
+
+昇格・提出規律は不変（private-anchored 二信号ゲート・public 単独昇格禁止・champion byte-frozen・本 run では Kaggle 提出なし）。
+
 ---
 
 ## 5. 参照

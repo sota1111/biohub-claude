@@ -1,0 +1,17 @@
+{
+  "issue": "SOT-3037",
+  "recordedAt": "2026-08-23T02:02:05Z",
+  "axis": "regime-conditional detection operating point on the SOT-3012 learned-detection substrate (x champion classical motion-link) to close the last 4/4 leak-free gate wall (sole 44b6_0b24845f regression)",
+  "runtime_change_to_champion_or_submission_path": false,
+  "champion_config_sha256": "f2b107674d870cfd8e1b667a5d487b15b994382f9de0e9c3bc66a0c05b6522fc",
+  "champion_byte_frozen": true,
+  "detection_stack": {
+    "note": "identical to SOT-3012 (same royerlab clone + released split_0 weights, reused from experiments/sot3011/_ext; torch 2.5.1+cu121, offline weights_only load + forward). SOT-3011/3012 already proved offline attach->load->forward on the Kaggle GPU base image with enable_internet=false."
+  },
+  "policy_layer": {
+    "engine": "pure numpy/scipy GT-free observable covariates (biohub_tracking.eval.regime.sequence_covariates / assign_regime) + a deterministic per-family operating-point router",
+    "exec_safe": true,
+    "note": "no exec/__file__/cwd dependence; covariates computed from the detection point cloud alone; would be realisable in-kernel IF promoted."
+  },
+  "verdict": "EXEC-COMPAT N/A FOR SUBMISSION — this axis is REJECTED (no promotion): no GT-free observable closes the 4/4 leak-free non-regression gate (observability limit; label-aware oracle would reach +0.1557 at 4/4). The champion submission path is byte-identical and unmodified (sha256 unchanged), so the live Kaggle submission is unaffected. The learned substrate itself remains SOT-3012-verified PORTABLE, but is not adopted."
+}

@@ -217,18 +217,27 @@ explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい�
   - **真の壁は収束でなく密度regime汎化**: 2 lineage しかないため hold-6bba fold は sparse 44b6（GT 103件）のみで学習→dense 6bba で過検出（16-20万検出）→
     `6bba_05b6850b` adj=0.000（両 arm 不可逆）。閾値 sweep でも単一 global 動作点なし（thr0.7 で 6bba 回復も 44b6 崩壊）＝family-mix 壁を学習 substrate 上で再現。
   - **含意**: 借り物 0.81 の主因は「対象密度regime を学習データに含む（=汚染）」であり収束ではない。⇒ 次の主軸は **D3 外部GT（CTC）で密度多様性を補い leak-free 検出器に両regimeを見せる** + **D2 regime-conditional/per-lineage 動作点 + sparse 44b6 古典fallback** で単一global動作点の壁を破る。収束は「両密度が揃った後の無料 +0.05 成分」として保持。
+
+- **D2【SOT-3037】学習検出 substrate 上の regime-conditional 検出動作点 → REJECT（観測不能性の壁を確定）** — 2026-08-23。
+  SOT-3012 の借り物重み学習検出 substrate（× champion 古典 motion-link）上で、唯一の退行 family `44b6_0b24845f`（global learned@0.999: **−0.0201**、他3family +0.0595/+0.2913/+0.0590）を
+  **GT-free 観測 covariate** 条件付き動作点（古典fallback / より保守的閾値）で救い 3/4→4/4 を狙った。同一seed直接A/B（`experiments/sot3037/run_ab.py` / `screen_regime_ab.json`、champion micro_adj=**0.6760** 完全再現）。
+  - **すべての GT-free covariate が非分離**（lineage margin 全て負）: median_knn_um 古典cloud margin −1.039（44b6 8.45–8.54 が 6bba 7.45–9.49 に内包）/ 学習cloud −1.454 / 学習↔古典 over-detection 比 −0.276（退行 family r=0.502 が **最大 gainer** 6bba_05b6850b r=0.483 より下）。
+  - **どの固定原則政策も leave-one-LINEAGE-out fit も 4/4 を閉じない（全て ≤3/4）**: median_knn(閾値9.017) は最大 gainer 6bba_05b6850b を誤って古典側へ送り退行 family は学習側のまま / over-detection τ∈{1.0,1.25,1.5} は全学習=3/4 / LOFO fit は 44b6-held-out fold で dense-only(6bba) 学習に退行例が無く all-learned に退化。sparse 側を保守閾値にする案は **崖**（44b6_0b24845f が thr0.9999 で det 21119→372・adj 0.6737→**0.000**）。
+  - **ラベル既知の ORACLE は 4/4 を閉じる（micro_adj +0.1557、44b6_0b24845f→古典・他→学習）** ⇒ 壁は **観測不能性（observability）** であって政策表現力ではない。退行 family は全観測 covariate 上で改善 family と区別不能で、**同一 lineage の姉妹 44b6_0113de3b（+0.0595 改善）とも乖離**する。
+  - **含意**: 密度regime covariate（median_knn/over-detection 比）では family-mix 壁は破れない。**per-sequence の検出品質（誤検出/取りこぼしの直接推定）** という別軸の GT-free 信号が要る。加えて借り物重みは汚染（真 leak-free=SOT-3036 0.2749≪0.676）なので 4/4 が閉じても昇格根拠にならない。champion byte 不変（sha256 `f2b1076…6522fc`）・Kaggle 提出なし。詳細: `docs/ai/sot-3037-regime-conditional-detect.md` / `experiments/sot3037/`。
   - champion byte 不変（sha256 `f2b1076…6522fc`）。Kaggle 提出なし。詳細: `docs/ai/sot-3036-converged-detector-lineage-cv.md` / `experiments/sot3036/`。
 
 ---
 
 ## 5. 参照
 
-- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（114 エントリ・全軸の result/hypothesis/evidence）
+- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（115 エントリ・全軸の result/hypothesis/evidence）
 - **champion**: `champion/config.json`（sha256 `f2b1076…6522fc`）, `champion/README.md`
 - **主要 sot-*.md**:
   - 学習検出: `sot-2993`（自前学習 0.6217）※本文中では sot-2848/2863 の検出器 A/B も参照
   - 公開重み wholesale: `sot-3011-royerlab-released-weights-wholesale.md`（内部 0.8081）
   - 学習検出 substrate × 古典 link: `sot-3012-learned-detection-substrate-classical-link.md`（0.8305–0.8344）
+  - regime-conditional 検出動作点（観測不能性の壁）: `sot-3037-regime-conditional-detect.md`（oracle 4/4 +0.1557 も GT-free 政策は全て ≤3/4）
   - 汚染監査 / leak-free 堅牢化: `sot-3015-cv-trust-learned-candidates.md`（leave-one-LINEAGE-out）
   - live probe: `sot-3020-learned-detect-live-probe.md`（ref 55694001, PENDING）
   - 公式 scorer 忠実性: `sot-2995`（byte-exact）/ 公開古典基盤: `sot-2930`

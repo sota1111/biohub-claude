@@ -1,6 +1,6 @@
 # biohub-claude — 統合戦略・ロードマップ (STRATEGY_AND_ROADMAP)
 
-> **1枚で読める真実源。** これは機械可読の `docs/ai/experiment_ledger.jsonl`（110エントリ）とは別に、
+> **1枚で読める真実源。** これは機械可読の `docs/ai/experiment_ledger.jsonl`（114エントリ）とは別に、
 > 人間が「今どこにいて・何が確定して・次に何をするか」を一読で把握するための統合記録である。
 > 数値・結論はすべて台帳(ledger) と `docs/ai/sot-*.md` を正とし、両者に矛盾があれば**台帳を正**とする。
 >
@@ -193,19 +193,37 @@ explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい�
   外部 GT = Cell Tracking Challenge の注釈済み 3D 胚データ（Fluo-N3DH-CE / N3DL-DRO / N3DL-TRIF）が合法に利用可能。
   コンペ公開ノート: `xiaoleilian/biohub-ct-mix-divaug`(学習側 mixup/分裂aug), `kaiwalyaatulraut/*-solution`,
   `xiaoleilian/biohub-cell-tracking-classical-baseline`。⚠`*metric-hack*` 系は public 過学習疑い＝champion 化禁止。
-- **D1【最有力】自前 TemporalUNet3D を収束学習**（leave-one-LINEAGE-out・借り物重み非依存・GPU）。
+- **D1【最有力・SOT-3036 完了 → REJECT/真値確定】自前 TemporalUNet3D を収束学習**（leave-one-LINEAGE-out・借り物重み非依存・GPU）。
   新根拠: 公式 repo「収束前」明言 + public 0.81 転移確定 ⇒ SOT-2993 の 0.6217（学習不足）を収束で押し上げる。
+  **結果（下記 cycle-9 結果参照）: 収束は本物だが真 leak-free ≈0.27 止まり。壁は収束でなく密度regime汎化 ⇒ D3/D2 へ主軸移動。**
 - **D2 regime-conditional 検出動作点**で sparse 44b6 過検出を是正（学習検出 substrate 上・SOT-3012 の localized wall を閉じ 3/4→4/4）。
 - **D3 外部 GT（CTC）を補助学習データ**として蒸留（可搬データ・非重み・license を provenance 記録）。
 - **D4 コンペ自身の非hack公開ノートから可搬な学習側手法（div-aug/mixup）+ CV設計**を移植（provenance ゲート）。
 
 昇格・提出規律は不変（private-anchored 二信号ゲート・public 単独昇格禁止・champion byte-frozen・本 run では Kaggle 提出なし）。
 
+#### cycle-9 結果（順次追記）
+
+- **D1【SOT-3036】自前収束 TemporalUNet3D × leave-one-LINEAGE-out leak-free CV → REJECT（真値測定＝成果）** — 2026-08-23。
+  借り物重みバイト非依存の自前収束学習（converged: 8000-step上限+val early-stop / undertrained: 1500-step、
+  split は真 leak-free の leave-one-LINEAGE-out・他は SOT-2993 と byte一致）。**真の leak-free `micro_adj`**:
+  | arm | micro_adj | 44b6 videos | 6bba videos |
+  | --- | --- | --- | --- |
+  | champion(古典) | **0.6760** | 0.908 / 0.694 | 0.575 / 0.748 |
+  | converged(自前) | **0.2749** | 0.871 / 0.564 | **0.000** / 0.416 |
+  | undertrained(自前) | 0.2235 | 0.885 / 0.593 | **0.000** / 0.327 |
+  - **収束は本物だが小さい**（val loss 0.056→0.041 / micro +0.0514）。**真 leak-free ≈0.27 は leaky video-out 0.6217 を大幅に下回る**
+    ＝ SOT-2993 の 0.6217 は same-lineage leak 由来の過大評価と確定（SOT-3015 の仮説を定量確証）。
+  - **真の壁は収束でなく密度regime汎化**: 2 lineage しかないため hold-6bba fold は sparse 44b6（GT 103件）のみで学習→dense 6bba で過検出（16-20万検出）→
+    `6bba_05b6850b` adj=0.000（両 arm 不可逆）。閾値 sweep でも単一 global 動作点なし（thr0.7 で 6bba 回復も 44b6 崩壊）＝family-mix 壁を学習 substrate 上で再現。
+  - **含意**: 借り物 0.81 の主因は「対象密度regime を学習データに含む（=汚染）」であり収束ではない。⇒ 次の主軸は **D3 外部GT（CTC）で密度多様性を補い leak-free 検出器に両regimeを見せる** + **D2 regime-conditional/per-lineage 動作点 + sparse 44b6 古典fallback** で単一global動作点の壁を破る。収束は「両密度が揃った後の無料 +0.05 成分」として保持。
+  - champion byte 不変（sha256 `f2b1076…6522fc`）。Kaggle 提出なし。詳細: `docs/ai/sot-3036-converged-detector-lineage-cv.md` / `experiments/sot3036/`。
+
 ---
 
 ## 5. 参照
 
-- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（110 エントリ・全軸の result/hypothesis/evidence）
+- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（114 エントリ・全軸の result/hypothesis/evidence）
 - **champion**: `champion/config.json`（sha256 `f2b1076…6522fc`）, `champion/README.md`
 - **主要 sot-*.md**:
   - 学習検出: `sot-2993`（自前学習 0.6217）※本文中では sot-2848/2863 の検出器 A/B も参照

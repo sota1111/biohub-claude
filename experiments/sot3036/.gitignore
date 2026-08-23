@@ -1,0 +1,3 @@
+weights/
+*.log
+__pycache__/

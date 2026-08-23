@@ -1,0 +1,124 @@
+{
+  "folds": [
+    {
+      "lineage_holdout": "44b6",
+      "held_out": [
+        "44b6_0113de3b",
+        "44b6_0b24845f"
+      ],
+      "train_families": [
+        "6bba_05b6850b",
+        "6bba_05db0fb1"
+      ],
+      "n_train_labels": 2090,
+      "residual_lineage_leak": false,
+      "loss": "masked",
+      "steps_ran": 1500,
+      "chosen_step": 1500,
+      "best_val": 0.056451,
+      "final_train_loss": 0.043841,
+      "stopped_early": false,
+      "seconds": 132.4,
+      "loss_curve": [
+        {
+          "step": 250,
+          "train": 0.076436,
+          "val": 0.064679
+        },
+        {
+          "step": 500,
+          "train": 0.058956,
+          "val": 0.063465
+        },
+        {
+          "step": 750,
+          "train": 0.053852,
+          "val": 0.065302
+        },
+        {
+          "step": 1000,
+          "train": 0.050722,
+          "val": 0.058532
+        },
+        {
+          "step": 1250,
+          "train": 0.046917,
+          "val": 0.060904
+        },
+        {
+          "step": 1500,
+          "train": 0.044753,
+          "val": 0.056451
+        }
+      ],
+      "weights": "/workspaces/ai-dev-control-plane/.targets/biohub-claude/experiments/sot3036/weights/undertrained/44b6.pt"
+    },
+    {
+      "lineage_holdout": "6bba",
+      "held_out": [
+        "6bba_05b6850b",
+        "6bba_05db0fb1"
+      ],
+      "train_families": [
+        "44b6_0113de3b",
+        "44b6_0b24845f"
+      ],
+      "n_train_labels": 103,
+      "residual_lineage_leak": false,
+      "loss": "masked",
+      "steps_ran": 1500,
+      "chosen_step": 1500,
+      "best_val": 0.041635,
+      "final_train_loss": 0.009618,
+      "stopped_early": false,
+      "seconds": 137.8,
+      "loss_curve": [
+        {
+          "step": 250,
+          "train": 0.056716,
+          "val": 0.057418
+        },
+        {
+          "step": 500,
+          "train": 0.03051,
+          "val": 0.058897
+        },
+        {
+          "step": 750,
+          "train": 0.020628,
+          "val": 0.041635
+        },
+        {
+          "step": 1000,
+          "train": 0.013859,
+          "val": 0.043473
+        },
+        {
+          "step": 1250,
+          "train": 0.013756,
+          "val": 0.048951
+        },
+        {
+          "step": 1500,
+          "train": 0.010365,
+          "val": 0.043803
+        }
+      ],
+      "weights": "/workspaces/ai-dev-control-plane/.targets/biohub-claude/experiments/sot3036/weights/undertrained/6bba.pt"
+    }
+  ],
+  "config": {
+    "steps": 1500,
+    "batch": 2,
+    "lr": 0.001,
+    "base": 16,
+    "seed": 1234,
+    "device": "cuda",
+    "tag": "undertrained",
+    "early_stop": false,
+    "eval_every": 250,
+    "patience": 8,
+    "only": null,
+    "out": null
+  }
+}

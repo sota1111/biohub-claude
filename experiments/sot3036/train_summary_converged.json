@@ -1,0 +1,289 @@
+{
+  "folds": [
+    {
+      "lineage_holdout": "44b6",
+      "held_out": [
+        "44b6_0113de3b",
+        "44b6_0b24845f"
+      ],
+      "train_families": [
+        "6bba_05b6850b",
+        "6bba_05db0fb1"
+      ],
+      "n_train_labels": 2090,
+      "residual_lineage_leak": false,
+      "loss": "masked",
+      "steps_ran": 7250,
+      "chosen_step": 5250,
+      "best_val": 0.040933,
+      "final_train_loss": 0.025076,
+      "stopped_early": true,
+      "seconds": 636.7,
+      "loss_curve": [
+        {
+          "step": 250,
+          "train": 0.076436,
+          "val": 0.064679
+        },
+        {
+          "step": 500,
+          "train": 0.058956,
+          "val": 0.063465
+        },
+        {
+          "step": 750,
+          "train": 0.053852,
+          "val": 0.065302
+        },
+        {
+          "step": 1000,
+          "train": 0.050722,
+          "val": 0.058532
+        },
+        {
+          "step": 1250,
+          "train": 0.046917,
+          "val": 0.060904
+        },
+        {
+          "step": 1500,
+          "train": 0.044753,
+          "val": 0.056451
+        },
+        {
+          "step": 1750,
+          "train": 0.041452,
+          "val": 0.054978
+        },
+        {
+          "step": 2000,
+          "train": 0.041276,
+          "val": 0.058619
+        },
+        {
+          "step": 2250,
+          "train": 0.03886,
+          "val": 0.047776
+        },
+        {
+          "step": 2500,
+          "train": 0.038697,
+          "val": 0.046098
+        },
+        {
+          "step": 2750,
+          "train": 0.035776,
+          "val": 0.048949
+        },
+        {
+          "step": 3000,
+          "train": 0.035394,
+          "val": 0.048938
+        },
+        {
+          "step": 3250,
+          "train": 0.033907,
+          "val": 0.042433
+        },
+        {
+          "step": 3500,
+          "train": 0.033506,
+          "val": 0.047232
+        },
+        {
+          "step": 3750,
+          "train": 0.031752,
+          "val": 0.04698
+        },
+        {
+          "step": 4000,
+          "train": 0.033285,
+          "val": 0.051318
+        },
+        {
+          "step": 4250,
+          "train": 0.029935,
+          "val": 0.047463
+        },
+        {
+          "step": 4500,
+          "train": 0.028424,
+          "val": 0.045501
+        },
+        {
+          "step": 4750,
+          "train": 0.028892,
+          "val": 0.053618
+        },
+        {
+          "step": 5000,
+          "train": 0.02774,
+          "val": 0.047343
+        },
+        {
+          "step": 5250,
+          "train": 0.028877,
+          "val": 0.040933
+        },
+        {
+          "step": 5500,
+          "train": 0.028366,
+          "val": 0.041557
+        },
+        {
+          "step": 5750,
+          "train": 0.025997,
+          "val": 0.045056
+        },
+        {
+          "step": 6000,
+          "train": 0.026937,
+          "val": 0.050634
+        },
+        {
+          "step": 6250,
+          "train": 0.024746,
+          "val": 0.046306
+        },
+        {
+          "step": 6500,
+          "train": 0.024658,
+          "val": 0.04484
+        },
+        {
+          "step": 6750,
+          "train": 0.026377,
+          "val": 0.044082
+        },
+        {
+          "step": 7000,
+          "train": 0.023493,
+          "val": 0.048706
+        },
+        {
+          "step": 7250,
+          "train": 0.023382,
+          "val": 0.051119
+        }
+      ],
+      "weights": "/workspaces/ai-dev-control-plane/.targets/biohub-claude/experiments/sot3036/weights/converged/44b6.pt"
+    },
+    {
+      "lineage_holdout": "6bba",
+      "held_out": [
+        "6bba_05b6850b",
+        "6bba_05db0fb1"
+      ],
+      "train_families": [
+        "44b6_0113de3b",
+        "44b6_0b24845f"
+      ],
+      "n_train_labels": 103,
+      "residual_lineage_leak": false,
+      "loss": "masked",
+      "steps_ran": 4000,
+      "chosen_step": 2000,
+      "best_val": 0.039449,
+      "final_train_loss": 0.002979,
+      "stopped_early": true,
+      "seconds": 363.0,
+      "loss_curve": [
+        {
+          "step": 250,
+          "train": 0.056716,
+          "val": 0.057418
+        },
+        {
+          "step": 500,
+          "train": 0.03051,
+          "val": 0.058897
+        },
+        {
+          "step": 750,
+          "train": 0.020628,
+          "val": 0.041635
+        },
+        {
+          "step": 1000,
+          "train": 0.013859,
+          "val": 0.043473
+        },
+        {
+          "step": 1250,
+          "train": 0.013756,
+          "val": 0.048951
+        },
+        {
+          "step": 1500,
+          "train": 0.010365,
+          "val": 0.043803
+        },
+        {
+          "step": 1750,
+          "train": 0.009591,
+          "val": 0.04822
+        },
+        {
+          "step": 2000,
+          "train": 0.008288,
+          "val": 0.039449
+        },
+        {
+          "step": 2250,
+          "train": 0.00763,
+          "val": 0.048112
+        },
+        {
+          "step": 2500,
+          "train": 0.007101,
+          "val": 0.058401
+        },
+        {
+          "step": 2750,
+          "train": 0.005932,
+          "val": 0.042168
+        },
+        {
+          "step": 3000,
+          "train": 0.007044,
+          "val": 0.059441
+        },
+        {
+          "step": 3250,
+          "train": 0.004894,
+          "val": 0.053484
+        },
+        {
+          "step": 3500,
+          "train": 0.005235,
+          "val": 0.056917
+        },
+        {
+          "step": 3750,
+          "train": 0.004549,
+          "val": 0.060298
+        },
+        {
+          "step": 4000,
+          "train": 0.003457,
+          "val": 0.057025
+        }
+      ],
+      "weights": "/workspaces/ai-dev-control-plane/.targets/biohub-claude/experiments/sot3036/weights/converged/6bba.pt"
+    }
+  ],
+  "config": {
+    "steps": 8000,
+    "batch": 2,
+    "lr": 0.001,
+    "base": 16,
+    "seed": 1234,
+    "device": "cuda",
+    "tag": "converged",
+    "early_stop": true,
+    "eval_every": 250,
+    "patience": 8,
+    "only": null,
+    "out": null
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "issue": "SOT-3037",
+  "axis": "regime-conditional detection operating point on the SOT-3012 learned-detection substrate (x champion classical motion-link) to resolve the sole 44b6_0b24845f regression and close 3/4 -> 4/4",
+  "leak_caveat": "released split_0 weights trained on the labelled train videos INCLUDING these 4 CV families -> learned arm is an optimistic (train-contaminated) upper bound; true own-trained leave-one-LINEAGE-out detector = SOT-3036 0.2749 << champion 0.676. A 4/4 closure here CANNOT justify promotion.",
+  "noise_band": 0.003,
+  "primary_thr": 0.999,
+  "det_thresholds": [
+    0.999,
+    0.9999
+  ],
+  "champion_micro_adj": 0.676,
+  "champion_registry_expected": 0.676,
+  "champion_per_family": {
+    "44b6_0113de3b": 0.9078,
+    "44b6_0b24845f": 0.6938,
+    "6bba_05b6850b": 0.5748,
+    "6bba_05db0fb1": 0.7477
+  },
+  "firing_record": {
+    "44b6_0113de3b": {
+      "lineage": "44b6",
+      "n_det_classical": 32147,
+      "median_knn_um_classical_cloud": 8.5409,
+      "champion_adj": 0.9078,
+      "learned": {
+        "learned@0.999": {
+          "det_threshold": 0.999,
+          "n_det_learned": 24391,
+          "over_detection_ratio_vs_classical": 0.7587,
+          "kept_nodes": 23811,
+          "edge_tp": 48,
+          "edge_fp": 0,
+          "edge_fn": 2,
+          "adjusted_edge_jaccard": 0.9672,
+          "median_knn_um_learned_cloud": 8.9005
+        },
+        "learned@0.9999": {
+          "det_threshold": 0.9999,
+          "n_det_learned": 16845,
+          "over_detection_ratio_vs_classical": 0.524,
+          "kept_nodes": 14659,
+          "edge_tp": 48,
+          "edge_fp": 0,
+          "edge_fn": 2,
+          "adjusted_edge_jaccard": 1.0014,
+          "median_knn_um_learned_cloud": 9.4753
+        }
+      }
+    },
+    "44b6_0b24845f": {
+      "lineage": "44b6",
+      "n_det_classical": 42080,
+      "median_knn_um_classical_cloud": 8.4535,
+      "champion_adj": 0.6938,
+      "learned": {
+        "learned@0.999": {
+          "det_threshold": 0.999,
+          "n_det_learned": 21119,
+          "over_detection_ratio_vs_classical": 0.5019,
+          "kept_nodes": 16335,
+          "edge_tp": 34,
+          "edge_fp": 4,
+          "edge_fn": 15,
+          "adjusted_edge_jaccard": 0.6737,
+          "median_knn_um_learned_cloud": 8.7509
+        },
+        "learned@0.9999": {
+          "det_threshold": 0.9999,
+          "n_det_learned": 372,
+          "over_detection_ratio_vs_classical": 0.0088,
+          "kept_nodes": 150,
+          "edge_tp": 0,
+          "edge_fp": 0,
+          "edge_fn": 49,
+          "adjusted_edge_jaccard": 0.0,
+          "median_knn_um_learned_cloud": 26.3093
+        }
+      }
+    },
+    "6bba_05b6850b": {
+      "lineage": "6bba",
+      "n_det_classical": 13376,
+      "median_knn_um_classical_cloud": 9.4927,
+      "champion_adj": 0.5748,
+      "learned": {
+        "learned@0.999": {
+          "det_threshold": 0.999,
+          "n_det_learned": 6456,
+          "over_detection_ratio_vs_classical": 0.4827,
+          "kept_nodes": 6036,
+          "edge_tp": 785,
+          "edge_fp": 66,
+          "edge_fn": 60,
+          "adjusted_edge_jaccard": 0.8661,
+          "median_knn_um_learned_cloud": 11.4905
+        },
+        "learned@0.9999": {
+          "det_threshold": 0.9999,
+          "n_det_learned": 4111,
+          "over_detection_ratio_vs_classical": 0.3073,
+          "kept_nodes": 3826,
+          "edge_tp": 738,
+          "edge_fp": 56,
+          "edge_fn": 107,
+          "adjusted_edge_jaccard": 0.8517,
+          "median_knn_um_learned_cloud": 13.9314
+        }
+      }
+    },
+    "6bba_05db0fb1": {
+      "lineage": "6bba",
+      "n_det_classical": 73953,
+      "median_knn_um_classical_cloud": 7.4522,
+      "champion_adj": 0.7477,
+      "learned": {
+        "learned@0.999": {
+          "det_threshold": 0.999,
+          "n_det_learned": 66691,
+          "over_detection_ratio_vs_classical": 0.9018,
+          "kept_nodes": 63407,
+          "edge_tp": 1040,
+          "edge_fp": 118,
+          "edge_fn": 143,
+          "adjusted_edge_jaccard": 0.8067,
+          "median_knn_um_learned_cloud": 7.4467
+        },
+        "learned@0.9999": {
+          "det_threshold": 0.9999,
+          "n_det_learned": 14739,
+          "over_detection_ratio_vs_classical": 0.1993,
+          "kept_nodes": 9081,
+          "edge_tp": 169,
+          "edge_fp": 33,
+          "edge_fn": 1014,
+          "adjusted_edge_jaccard": 0.1511,
+          "median_knn_um_learned_cloud": 10.2774
+        }
+      }
+    }
+  },
+  "covariate_separation": {
+    "median_knn_classical_cloud": {
+      "lower_group": "6bba",
+      "higher_group": "44b6",
+      "margin": -1.0392,
+      "separable": false,
+      "values": {
+        "44b6_0113de3b": 8.5409,
+        "44b6_0b24845f": 8.4535,
+        "6bba_05b6850b": 9.4927,
+        "6bba_05db0fb1": 7.4522
+      }
+    },
+    "median_knn_learned_cloud": {
+      "lower_group": "44b6",
+      "higher_group": "6bba",
+      "margin": -1.4538,
+      "separable": false,
+      "values": {
+        "44b6_0113de3b": 8.9005,
+        "44b6_0b24845f": 8.7509,
+        "6bba_05b6850b": 11.4905,
+        "6bba_05db0fb1": 7.4467
+      }
+    },
+    "over_detection_ratio": {
+      "lower_group": "44b6",
+      "higher_group": "6bba",
+      "margin": -0.276,
+      "separable": false,
+      "values": {
+        "44b6_0113de3b": 0.7587,
+        "44b6_0b24845f": 0.5019,
+        "6bba_05b6850b": 0.4827,
+        "6bba_05db0fb1": 0.9018
+      }
+    }
+  },
+  "arm_global_learned": {
+    "op": "learned@0.999",
+    "gate": {
+      "micro_adj_arm": 0.8305,
+      "micro_adj_champion": 0.676,
+      "micro_adj_delta": 0.1545,
+      "no_regression": false,
+      "n_nonregress": 3,
+      "per_family_adj": {
+        "44b6_0113de3b": 0.9672,
+        "44b6_0b24845f": 0.6737,
+        "6bba_05b6850b": 0.8661,
+        "6bba_05db0fb1": 0.8067
+      },
+      "per_family_delta": {
+        "44b6_0113de3b": 0.0595,
+        "44b6_0b24845f": -0.0201,
+        "6bba_05b6850b": 0.2913,
+        "6bba_05db0fb1": 0.059
+      },
+      "decision": "REJECT"
+    }
+  },
+  "regime_conditional_policies": {
+    "knn_thr9.017_median_knn_classical": {
+      "covariate": "median_knn_classical",
+      "threshold": 9.017,
+      "rule": "dense->learned@primary, sparse->classical fallback",
+      "assignment": {
+        "44b6_0113de3b": "learned",
+        "44b6_0b24845f": "learned",
+        "6bba_05b6850b": "classical",
+        "6bba_05db0fb1": "learned"
+      },
+      "gate": {
+        "micro_adj_arm": 0.7074,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.0314,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.5748,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.0,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "knn_thr9.017_median_knn_learned": {
+      "covariate": "median_knn_learned",
+      "threshold": 9.017,
+      "rule": "dense->learned@primary, sparse->classical fallback",
+      "assignment": {
+        "44b6_0113de3b": "learned",
+        "44b6_0b24845f": "learned",
+        "6bba_05b6850b": "classical",
+        "6bba_05db0fb1": "learned"
+      },
+      "gate": {
+        "micro_adj_arm": 0.7074,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.0314,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.5748,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.0,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "ratio_fixed_tau1.0": {
+      "covariate": "over_detection_ratio",
+      "threshold": 1.0,
+      "rule": "r>tau -> classical fallback, else learned@primary",
+      "assignment": {
+        "44b6_0113de3b": "learned",
+        "44b6_0b24845f": "learned",
+        "6bba_05b6850b": "learned",
+        "6bba_05db0fb1": "learned"
+      },
+      "gate": {
+        "micro_adj_arm": 0.8305,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.1545,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.8661,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.2913,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "ratio_fixed_tau1.25": {
+      "covariate": "over_detection_ratio",
+      "threshold": 1.25,
+      "rule": "r>tau -> classical fallback, else learned@primary",
+      "assignment": {
+        "44b6_0113de3b": "learned",
+        "44b6_0b24845f": "learned",
+        "6bba_05b6850b": "learned",
+        "6bba_05db0fb1": "learned"
+      },
+      "gate": {
+        "micro_adj_arm": 0.8305,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.1545,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.8661,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.2913,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "ratio_fixed_tau1.5": {
+      "covariate": "over_detection_ratio",
+      "threshold": 1.5,
+      "rule": "r>tau -> classical fallback, else learned@primary",
+      "assignment": {
+        "44b6_0113de3b": "learned",
+        "44b6_0b24845f": "learned",
+        "6bba_05b6850b": "learned",
+        "6bba_05db0fb1": "learned"
+      },
+      "gate": {
+        "micro_adj_arm": 0.8305,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.1545,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.8661,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.2913,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "lofo_fit_median_knn_classical": {
+      "covariate": "median_knn_classical",
+      "dense_is_low": true,
+      "rule": "leave-one-LINEAGE-out fit: dense->learned@primary, sparse->classical",
+      "folds": [
+        {
+          "held_lineage": "44b6",
+          "threshold": null,
+          "train_micro_adj": 0.8312,
+          "test_assignment": {
+            "44b6_0113de3b": "learned@0.999",
+            "44b6_0b24845f": "learned@0.999"
+          }
+        },
+        {
+          "held_lineage": "6bba",
+          "threshold": null,
+          "train_micro_adj": 0.7998,
+          "test_assignment": {
+            "6bba_05b6850b": "classical",
+            "6bba_05db0fb1": "classical"
+          }
+        }
+      ],
+      "gate": {
+        "micro_adj_arm": 0.6766,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.0006,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.5748,
+          "6bba_05db0fb1": 0.7477
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.0,
+          "6bba_05db0fb1": 0.0
+        },
+        "decision": "REJECT"
+      }
+    },
+    "lofo_fit_over_detection_ratio": {
+      "covariate": "over_detection_ratio",
+      "dense_is_low": false,
+      "rule": "leave-one-LINEAGE-out fit: dense->learned@primary, sparse->classical",
+      "folds": [
+        {
+          "held_lineage": "44b6",
+          "threshold": null,
+          "train_micro_adj": 0.8312,
+          "test_assignment": {
+            "44b6_0113de3b": "learned@0.999",
+            "44b6_0b24845f": "learned@0.999"
+          }
+        },
+        {
+          "held_lineage": "6bba",
+          "threshold": 0.6303,
+          "train_micro_adj": 0.8265,
+          "test_assignment": {
+            "6bba_05b6850b": "classical",
+            "6bba_05db0fb1": "learned@0.999"
+          }
+        }
+      ],
+      "gate": {
+        "micro_adj_arm": 0.7074,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.0314,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.5748,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.0,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "ratio_tau1.0_sparse_learned@0.9999": {
+      "covariate": "over_detection_ratio",
+      "threshold": 1.0,
+      "rule": "r>tau -> learned@0.9999 (more conservative learned), else learned@primary",
+      "assignment": {
+        "44b6_0113de3b": "learned@0.999",
+        "44b6_0b24845f": "learned@0.999",
+        "6bba_05b6850b": "learned@0.999",
+        "6bba_05db0fb1": "learned@0.999"
+      },
+      "gate": {
+        "micro_adj_arm": 0.8305,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.1545,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.8661,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.2913,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    },
+    "ratio_tau1.25_sparse_learned@0.9999": {
+      "covariate": "over_detection_ratio",
+      "threshold": 1.25,
+      "rule": "r>tau -> learned@0.9999 (more conservative learned), else learned@primary",
+      "assignment": {
+        "44b6_0113de3b": "learned@0.999",
+        "44b6_0b24845f": "learned@0.999",
+        "6bba_05b6850b": "learned@0.999",
+        "6bba_05db0fb1": "learned@0.999"
+      },
+      "gate": {
+        "micro_adj_arm": 0.8305,
+        "micro_adj_champion": 0.676,
+        "micro_adj_delta": 0.1545,
+        "no_regression": false,
+        "n_nonregress": 3,
+        "per_family_adj": {
+          "44b6_0113de3b": 0.9672,
+          "44b6_0b24845f": 0.6737,
+          "6bba_05b6850b": 0.8661,
+          "6bba_05db0fb1": 0.8067
+        },
+        "per_family_delta": {
+          "44b6_0113de3b": 0.0595,
+          "44b6_0b24845f": -0.0201,
+          "6bba_05b6850b": 0.2913,
+          "6bba_05db0fb1": 0.059
+        },
+        "decision": "REJECT"
+      }
+    }
+  },
+  "oracle_upper_bound": {
+    "assignment": {
+      "44b6_0113de3b": "learned@0.9999",
+      "44b6_0b24845f": "classical",
+      "6bba_05b6850b": "learned@0.999",
+      "6bba_05db0fb1": "learned@0.999"
+    },
+    "gate": {
+      "micro_adj_arm": 0.8317,
+      "micro_adj_champion": 0.676,
+      "micro_adj_delta": 0.1557,
+      "no_regression": true,
+      "n_nonregress": 4,
+      "per_family_adj": {
+        "44b6_0113de3b": 1.0014,
+        "44b6_0b24845f": 0.6938,
+        "6bba_05b6850b": 0.8661,
+        "6bba_05db0fb1": 0.8067
+      },
+      "per_family_delta": {
+        "44b6_0113de3b": 0.0936,
+        "44b6_0b24845f": 0.0,
+        "6bba_05b6850b": 0.2913,
+        "6bba_05db0fb1": 0.059
+      },
+      "decision": "PROMOTE"
+    }
+  },
+  "verdict": {
+    "global_closes_4of4": false,
+    "any_fixed_principled_policy_closes_4of4_and_improves": false,
+    "any_leakfree_LOFO_policy_closes_4of4_and_improves": false,
+    "oracle_closes_4of4_and_improves": true
+  },
+  "decision": "REJECT_NO_PROMOTION_champion_byte_frozen"
+}

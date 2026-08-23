@@ -56,7 +56,7 @@
 - **実LB public best = 0.81**（SOT-3020 learned-detect probe が実 public LB を取得。champion 0.626 から跳躍）。
   首位 public = **0.962**、ギャップ ≈ **0.152**（0.332 から縮小）。`docs/ai/kaggle/leaderboard-rank.jsonl`
   observedAt `2026-08-23T00:00:16Z`。**ただし提出物は借り物公開重み pipe であり local champion は不変**（下記）。
-- **最終更新**: 2026-08-23（cycle 8 親集約 SOT-3010、SOT-3020 probe 公開スコア確定を反映）。
+- **最終更新**: 2026-08-23（**cycle 9 親集約 SOT-3031** — path-A 構造独立4方向 D1-D4 全 REJECT・champion 不変・提出なし。壁の正体＝density-regime coverage ＋ 純 operating-point。次軸＝D2-on-CTC-aux-substrate ＋ 外部GT licensing）。
 
 > ✅ **≈0.81 の解釈 — 実 public LB で確定（2026-08-23）**:
 > SOT-3011/3012 の内部 ≈0.81 は **train 汚染の楽観上界**（released split_0 重みが 4 CV family を学習データに含む）
@@ -171,6 +171,8 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
   参照として公開重み pipe **≈0.81 内部CV**（借り物・提出リスク評価済み）を保持。
   champion pointer は leak-free で 4/4 を通す真の候補が出るまで動かさない。
 
+**cycle-10 go-forward（cycle-9 集約より確定）**: cycle-9 は density-regime coverage が壁の主因と決定的に確証した（D3 外部GT aux で +0.294）。次は **D2 regime-conditional / per-lineage 検出動作点（＋sparse-44b6 古典fallback）を D3 の CTC-aux substrate の上で**評価する（密度崩壊は D3 で既に解消済 ⇒ 残差は純 operating-point 問題で、D2 単独では非分離だった covariate 前提が変わる）。並行して **外部GT の出荷経路を解く**（CTC 主催者許諾の取得 or CC/再配布可な注釈済み3Dソースの探索）——これが無いと >0.676 の leak-free 候補が出ても提出できない（D3 の promotion-block を恒久解消する律速）。副次: per-sequence 検出品質の GT-free 直接推定（D2 が要求した別軸観測信号）。
+
 ### マイルストーン（path A）
 
 1. **[M0] ✅ 完了 (2026-08-23)** — SOT-3020 probe 公開スコア = **0.81**（0.8-class ＝転移確定）。
@@ -242,11 +244,25 @@ explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい�
   - **含意 / 次軸**: D3 は正しいレバーとして**保持**。次は **D2 regime-conditional/per-lineage 動作点（＋sparse 44b6 古典fallback）を CTC-aux substrate の上で**（密度崩壊は既に解消＝残差は純動作点問題）。副次: 外部GT 増量・CTC voxel 異方性の biohub spacing への resample。
   - champion byte 不変（sha256 `f2b1076…6522fc`）。Kaggle 提出なし。詳細: `docs/ai/sot-3039-ctc-external-gt.md` / `src/biohub_tracking/external_gt.py` / `experiments/sot3039/`。
 
+- **D4【SOT-3038】コンペ非hack公開ノートから可搬な学習側手法（mixup + division-aug）を clean-room 移植 → REJECT（CV 悪化）** — 2026-08-23。
+  対象 `xiaoleilian/biohub-ct-mix-divaug`(▲235) を provenance ゲート通過（method=mixup[Zhang 2017 ICLR]+domain division-aug、replay再構成/固定lookup/bytesコピーいずれも非該当＝**portable-as-method**）で clean-room 実装（`src/biohub_tracking/train_aug.py`、ノートのbytesは非コピー）。狙いは D1 の壁＝sparse fold のみ学習→dense 過検出を、高密度合成入力（mixup 局所2倍化＋合成娘細胞）で緩和すること。
+  - **結果（leave-one-LINEAGE-out leak-free CV, thr=0.5, 同seed A/B・detection-only swap＋champion linker固定; `experiments/sot3038/screen_aug_ab.json`）**: aug ON micro_adj=**0.257** < baseline(SOT-3036 converged OFF) **0.2749**（Δ −0.018、0.003 ノイズ帯の**逆側**）＝**REJECT**。合成密度は真の density-regime coverage を代替せず（分布シフトを増やすだけ）、hold-out dense lineage への汎化を上げない。
+  - **hack系ノート**（kirneo/amanatar-improved/ravi123a）は public 過学習疑い＝**champion 化せず**（性質の異なる hedge 言及のみ）。`kaiwalyaatulraut/*-solution`=借り物重み＝fetch-only（再採用せず）。champion byte 不変（sha256 `f2b1076…6522fc`）・Kaggle 提出なし。詳細: `docs/ai/sot-3038-portable-divmix-aug.md`。
+
+#### cycle-9 親集約・提出判定（SOT-3031, 2026-08-23）
+
+- **4方向すべて REJECT。champion byte 不変**（sha256 `f2b1076…6522fc`, leak-free CV **0.6760** / public 0.626）。leak-free micro_adj 一覧: champion **0.676** > D3(CTC-aux) 0.5687 > D1(収束自前) 0.2749 > D4(aug) 0.257。二信号ゲートを通す候補ゼロ ⇒ **昇格なし**。
+- **提出判定 = 本 run では Kaggle 提出なし（disciplined HOLD）**。プローブ枠は due（前回提出 08-22 15:21Z, >8h, 実効枠4残）だが:
+  - 二信号ゲート: leak-free CV で champion を超える候補が無い ⇒ 昇格提出の対象なし。
+  - プローブ枠: **構造独立な fingerprint を持つ唯一の候補 D3(0.5687) は license/provenance でブロック**（CTC は CC BY でない・条件3許諾未取得・条件5複製禁止 ⇒ 出荷不能）。D1(0.2749)/D4(0.257) は既に LB 上にある2 artifact（古典champion public 0.626 ＋ 借り物 probe public 0.81・いずれも 08-22 提出済）に**厳密劣後**＝提出しても情報ゼロ・枠の浪費。
+  - ⇒ **提出可能な新規 admissible artifact が存在しない ⇒ 見送り**（private-anchored 規律・「見送りは失敗ではない」）。
+- **収束的な確定事実（D1+D2+D3 で一致）**: biohub の壁 = **学習データの density-regime coverage** ＋ その除去後に残る **純 operating-point / family-mix 壁**。**D3（外部GT aux）は正しいレバーとして保持**（無汚染で D1→champion gap の ~73% を回収）。壁は「収束不足」でも「政策表現力不足」でもなく、**両密度regimeを見せる学習データ**と**観測可能な per-sequence 検出品質信号**の不在。
+
 ---
 
 ## 5. 参照
 
-- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（116 エントリ・全軸の result/hypothesis/evidence）
+- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（118 エントリ・全軸の result/hypothesis/evidence）
 - **champion**: `champion/config.json`（sha256 `f2b1076…6522fc`）, `champion/README.md`
 - **主要 sot-*.md**:
   - 学習検出: `sot-2993`（自前学習 0.6217）※本文中では sot-2848/2863 の検出器 A/B も参照

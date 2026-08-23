@@ -258,6 +258,23 @@ explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい�
   - ⇒ **提出可能な新規 admissible artifact が存在しない ⇒ 見送り**（private-anchored 規律・「見送りは失敗ではない」）。
 - **収束的な確定事実（D1+D2+D3 で一致）**: biohub の壁 = **学習データの density-regime coverage** ＋ その除去後に残る **純 operating-point / family-mix 壁**。**D3（外部GT aux）は正しいレバーとして保持**（無汚染で D1→champion gap の ~73% を回収）。壁は「収束不足」でも「政策表現力不足」でもなく、**両密度regimeを見せる学習データ**と**観測可能な per-sequence 検出品質信号**の不在。
 
+#### cycle-10 — SOT-3043 PAC-MAP（検出器表現側からの壁アタック, 2026-08-23）
+
+- **仮説**: operating-point/family-mix 壁を**検出器の出力表現の内部**で解く — 近傍距離で
+  Gaussian 幅を可変にした proximity-adjusted heatmap ＋ **学習型 per-cell adaptive-NMS 半径**
+  （2ch目が per-voxel 抑制半径を回帰）。単一 global 動作点なしで sparse/dense を両立させる。
+- **結果 = REJECT・champion byte 不変**（sha256 `f2b1076…6522fc`）。committed thr=0.5 で
+  leak-free micro_adj **0.4025** < champion 0.6760（Δ−0.2735）・4/4 退行。二信号ゲート未通過・提出なし。
+- **ただし決定的な前進信号**: PAC-MAP は leave-one-LINEAGE-out の床を **SOT-3036 収束自前 0.2749 → 0.4025** に上げ、
+  従来の学習検出器を沈めた**dense 過検出を機構的に是正**（SOT-3036 `6bba_05b6850b` adj **0.0000 → 0.5426**、
+  thr=0.7 では **0.6359 > champion 0.5748**＝**自前学習検出器が初めて leak-free で dense family を champion 超え**）。
+- **確定した含意（壁の所在を表現側から再確認）**: 機構は設計通り dense 抑制で機能する ⇒ 壁は**検出器表現の限界ではない**。
+  残る壁は **held-out density regime への proximity encoding の非転移** = SOT-3036 の
+  **density-regime coverage** 律速の再確認。⇒ レバーは検出ヘッドでなく**データ/oracle 側**
+  （両密度regimeを見せる学習基盤・SOT-3042 出荷可能外部GT 方向）で確定。**PAC-MAP は学習データが
+  両regimeを張った後に再評価すべき強い検出substrate**として carry-forward。
+- **最終更新**: 2026-08-23（cycle-10 SOT-3043）。
+
 ---
 
 ## 5. 参照

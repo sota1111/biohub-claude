@@ -53,17 +53,18 @@
   | 公開重み pipe（wholesale, ILP link） | 0.8081 | **train汚染の楽観上界**（leak-free でない） | SOT-3011 |
   | 学習検出 substrate + 古典 link (hybrid) | 0.8305–0.8344 @thr0.99 | **train汚染の楽観上界** | SOT-3012 |
 
-- **実LB順位**: 圏外（首位 public = **0.958**、champion 0.626 とのギャップ ≈ 0.332）。
-  `docs/ai/kaggle/leaderboard-rank.jsonl`（control-plane 側）で日次観測。
-- **最終更新**: 2026-08-22（cycle 8、SOT-3020 まで）。
+- **実LB public best = 0.81**（SOT-3020 learned-detect probe が実 public LB を取得。champion 0.626 から跳躍）。
+  首位 public = **0.962**、ギャップ ≈ **0.152**（0.332 から縮小）。`docs/ai/kaggle/leaderboard-rank.jsonl`
+  observedAt `2026-08-23T00:00:16Z`。**ただし提出物は借り物公開重み pipe であり local champion は不変**（下記）。
+- **最終更新**: 2026-08-23（cycle 8 親集約 SOT-3010、SOT-3020 probe 公開スコア確定を反映）。
 
-> ⚠️ **≈0.81 の解釈に関する重要な注意**:
-> SOT-3011/3012 の ≈0.81 は**内部 leak-free CV 上ではあるが train 汚染**した値である
-> — released split_0 重みが**4つの CV family をまさに学習データとして含む**ため、
-> これらは**楽観上界(optimistic upper bound)**であって、真の leak-free スコアではない。
-> 真の leave-one-LINEAGE-out leak-free は自前学習の **0.6217**（SOT-2993）である。
-> 「学習検出が hidden test へ本当に転移するか」を確かめる**唯一の非汚染信号は実 public LB**であり、
-> それは **§2(D) の SOT-3020 live probe でまだ確定していない**（下記）。
+> ✅ **≈0.81 の解釈 — 実 public LB で確定（2026-08-23）**:
+> SOT-3011/3012 の内部 ≈0.81 は **train 汚染の楽観上界**（released split_0 重みが 4 CV family を学習データに含む）
+> だが、それとは独立した非汚染信号 = **実 public LB もこの probe で 0.626→0.81 へ跳ねた**（§2(D)）。
+> ⇒ **学習検出は hidden test へ genuinely 転移する**（内部の跳ねは汚染「だけ」ではない）と確定。
+> 真の自前 leave-one-LINEAGE-out leak-free は依然 **0.6217**（SOT-2993, 学習不足）で、0.62→0.81 が
+> **借り物重みなしで埋めるべきギャップ**。**public 0.81 単独では champion 化しない**（rogii 規律：
+> 借り物 pipe は sparse 44b6 過検出で 4/4 leak-free ゲート未通過＝private 毀損リスクが具体的に存在）。
 
 ---
 
@@ -116,7 +117,7 @@ SOT-2993 leave-one-video-out(0.6217)=optimistic_upper_bound /
 leave-one-LINEAGE-out retrain のみ=leak_free_retrained/promotable。
 **0.62→0.81 のスプレッド＝汚染+収束ギャップ**。成果物 = `eval/leak_audit.py`（12 tests, data-free）。
 
-### (D) 実LB 転移の切り分け — SOT-3020：learned-detect live probe（**未確定・PENDING**）
+### (D) 実LB 転移の切り分け — SOT-3020：learned-detect live probe（**確定: public 0.81 = 転移**）
 
 内部 CV の 0.81 が「train 汚染で高いだけ」か「本当に転移する」かを決める唯一の手段は実 public LB。
 SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
@@ -124,11 +125,14 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
 
 - **読み方ルール**: 実 public ≈0.62 ⇒ 内部の跳ねは汚染・学習検出はそのままでは転移しない /
   実 public 0.8-class ⇒ 学習検出は**転移**し path A に大きな伸び代がある。
-- **現状 = PENDING（未確定）**: 重い CTC-style metric が過検出 ~168,630-node / 15.5MB submission を
-  非常に遅く採点しており、最終記録時点で **>2.5h PENDING のまま公開スコア未取得**。
-  ゲートの冪等 deferred-capture が次 improve slot で COMPLETE 化した瞬間に数値を記録する設計。
-  → **「学習検出が実 test へ転移するか」はこの初版時点でまだ公開 LB で確証されていない。**
-  （記録上の biohub-claude public best は依然 champion の **0.626**。）
+- **確定（cycle-8 親集約 SOT-3010, 2026-08-23）**: deferred-capture が COMPLETE 化し、
+  **実 public = 0.81**（`leaderboard-rank.jsonl` observedAt `2026-08-23T00:00:16Z`, bestPublicScore 0.81,
+  topScore 0.962, gapToTop 0.152）。⇒ **0.8-class 分岐が成立 = 学習検出は hidden test へ genuinely 転移する**。
+  内部 CV の跳ねは「汚染だけ」ではなく本物の検出力を含む。これで型E パラダイム転換（学習検出主軸）は
+  **公開 LB で外部妥当性を得た**。
+- **ただし提出物は借り物公開重み**であり (1) 4/4 leak-free ゲート未通過（sparse 44b6 過検出）、
+  (2) train 汚染でCV 数値自体は信用できない ⇒ **champion 化はしない**（rogii 規律・public 単独昇格禁止）。
+  0.81 submission は LB 上に**別 fingerprint の hedge/観測点**として残り、local champion（0.626/古典）は不変。
 
 ---
 
@@ -141,8 +145,10 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
 3. **≈0.81 は借り物の公開重みの楽観上界であり、真の実力ではない**。
    我々の**自前学習は 0.6217 止まり（GT 非提供ゆえの学習不足）**。
    律速＝**外部 GT を使った本格的な自前学習**（借り物なしで再現できる leak-free スコア）。
-4. **転移の公開 LB 確証は保留**（SOT-3020 PENDING）。path A に進みつつ、この probe 結果を
-   次サイクルで必ず回収し、0.62-class なら汚染確定・0.8-class なら転移確定として方針を確定する。
+4. **転移は公開 LB で確証済み**（SOT-3020 → public **0.81**, 2026-08-23）。0.8-class 分岐成立 ＝
+   学習検出は hidden test へ genuinely 転移する。型E（学習検出主軸）は外部妥当性を得たので、
+   path A（自前収束学習で借り物なしの ≥0.81 leak-free）に**確信を持って全振り**してよい。
+   残る唯一の壁は sparse 44b6 の過検出（4/4 leak-free ゲート）で、これが private 毀損リスクの実体。
 
 ---
 
@@ -167,8 +173,8 @@ SOT-3011 wholesale pipe を**決定論ゲート経由で1回だけ**提出
 
 ### マイルストーン（path A）
 
-1. **[M0] SOT-3020 probe 結果の回収** — PENDING の公開スコアを COMPLETE 化して読む
-   （0.62-class か 0.8-class かで下記の重み付けを確定）。
+1. **[M0] ✅ 完了 (2026-08-23)** — SOT-3020 probe 公開スコア = **0.81**（0.8-class ＝転移確定）。
+   → path A に全振りの根拠を得た。以降 M1〜M5 を実行。
 2. **[M1] 外部 GT 取得・前処理** — CTC 等の注釈済みデータを biohub の zarr regime に整合させる。
 3. **[M2] 自前学習（収束）** — 外部 GT で 3D U-Net を学習、借り物重み非依存。
 4. **[M3] leak-free 検証** — leave-one-LINEAGE-out CV で真値を測定（目標: 0.6217 を明確に超える）。

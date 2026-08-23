@@ -1,0 +1,324 @@
+{
+ "folds": [
+  {
+   "lineage_holdout": "44b6",
+   "held_out": [
+    "44b6_0113de3b",
+    "44b6_0b24845f"
+   ],
+   "train_families": [
+    "6bba_05b6850b",
+    "6bba_05db0fb1"
+   ],
+   "n_own_labels": 2090,
+   "n_aux_labels": 9699,
+   "aux_frac": 0.35,
+   "aux_draws": 3335,
+   "residual_lineage_leak": false,
+   "loss": "masked",
+   "steps_ran": 4750,
+   "chosen_step": 2750,
+   "best_val": 0.044533,
+   "final_train_loss": 0.0314,
+   "stopped_early": true,
+   "seconds": 377.4,
+   "loss_curve": [
+    {
+     "step": 250,
+     "train": 0.082581,
+     "val": 0.082162
+    },
+    {
+     "step": 500,
+     "train": 0.066362,
+     "val": 0.068103
+    },
+    {
+     "step": 750,
+     "train": 0.062217,
+     "val": 0.073969
+    },
+    {
+     "step": 1000,
+     "train": 0.05688,
+     "val": 0.057523
+    },
+    {
+     "step": 1250,
+     "train": 0.050894,
+     "val": 0.052524
+    },
+    {
+     "step": 1500,
+     "train": 0.046503,
+     "val": 0.045692
+    },
+    {
+     "step": 1750,
+     "train": 0.047097,
+     "val": 0.050516
+    },
+    {
+     "step": 2000,
+     "train": 0.043339,
+     "val": 0.054697
+    },
+    {
+     "step": 2250,
+     "train": 0.042018,
+     "val": 0.048353
+    },
+    {
+     "step": 2500,
+     "train": 0.043942,
+     "val": 0.05364
+    },
+    {
+     "step": 2750,
+     "train": 0.037819,
+     "val": 0.044533
+    },
+    {
+     "step": 3000,
+     "train": 0.03769,
+     "val": 0.053
+    },
+    {
+     "step": 3250,
+     "train": 0.038747,
+     "val": 0.04848
+    },
+    {
+     "step": 3500,
+     "train": 0.034226,
+     "val": 0.047755
+    },
+    {
+     "step": 3750,
+     "train": 0.036158,
+     "val": 0.047136
+    },
+    {
+     "step": 4000,
+     "train": 0.034321,
+     "val": 0.050081
+    },
+    {
+     "step": 4250,
+     "train": 0.033088,
+     "val": 0.045148
+    },
+    {
+     "step": 4500,
+     "train": 0.033098,
+     "val": 0.057662
+    },
+    {
+     "step": 4750,
+     "train": 0.030515,
+     "val": 0.048043
+    }
+   ],
+   "weights": "/workspaces/ai-dev-control-plane/.worktrees/biohub-sot-3039/experiments/sot3039/weights/mix_on/44b6.pt"
+  },
+  {
+   "lineage_holdout": "6bba",
+   "held_out": [
+    "6bba_05b6850b",
+    "6bba_05db0fb1"
+   ],
+   "train_families": [
+    "44b6_0113de3b",
+    "44b6_0b24845f"
+   ],
+   "n_own_labels": 103,
+   "n_aux_labels": 9699,
+   "aux_frac": 0.35,
+   "aux_draws": 4036,
+   "residual_lineage_leak": false,
+   "loss": "masked",
+   "steps_ran": 5750,
+   "chosen_step": 3750,
+   "best_val": 0.03705,
+   "final_train_loss": 0.016008,
+   "stopped_early": true,
+   "seconds": 441.8,
+   "loss_curve": [
+    {
+     "step": 250,
+     "train": 0.080212,
+     "val": 0.06775
+    },
+    {
+     "step": 500,
+     "train": 0.063542,
+     "val": 0.062054
+    },
+    {
+     "step": 750,
+     "train": 0.051205,
+     "val": 0.051619
+    },
+    {
+     "step": 1000,
+     "train": 0.053333,
+     "val": 0.0511
+    },
+    {
+     "step": 1250,
+     "train": 0.047943,
+     "val": 0.046721
+    },
+    {
+     "step": 1500,
+     "train": 0.044436,
+     "val": 0.041861
+    },
+    {
+     "step": 1750,
+     "train": 0.041048,
+     "val": 0.041213
+    },
+    {
+     "step": 2000,
+     "train": 0.039993,
+     "val": 0.047345
+    },
+    {
+     "step": 2250,
+     "train": 0.035397,
+     "val": 0.047643
+    },
+    {
+     "step": 2500,
+     "train": 0.03268,
+     "val": 0.04096
+    },
+    {
+     "step": 2750,
+     "train": 0.031242,
+     "val": 0.062428
+    },
+    {
+     "step": 3000,
+     "train": 0.030526,
+     "val": 0.058734
+    },
+    {
+     "step": 3250,
+     "train": 0.028256,
+     "val": 0.045246
+    },
+    {
+     "step": 3500,
+     "train": 0.026059,
+     "val": 0.05729
+    },
+    {
+     "step": 3750,
+     "train": 0.028957,
+     "val": 0.03705
+    },
+    {
+     "step": 4000,
+     "train": 0.025229,
+     "val": 0.040515
+    },
+    {
+     "step": 4250,
+     "train": 0.023141,
+     "val": 0.046409
+    },
+    {
+     "step": 4500,
+     "train": 0.022138,
+     "val": 0.049387
+    },
+    {
+     "step": 4750,
+     "train": 0.02429,
+     "val": 0.049352
+    },
+    {
+     "step": 5000,
+     "train": 0.020992,
+     "val": 0.048453
+    },
+    {
+     "step": 5250,
+     "train": 0.018522,
+     "val": 0.047866
+    },
+    {
+     "step": 5500,
+     "train": 0.020337,
+     "val": 0.047061
+    },
+    {
+     "step": 5750,
+     "train": 0.018934,
+     "val": 0.050553
+    }
+   ],
+   "weights": "/workspaces/ai-dev-control-plane/.worktrees/biohub-sot-3039/experiments/sot3039/weights/mix_on/6bba.pt"
+  }
+ ],
+ "config": {
+  "steps": 8000,
+  "batch": 2,
+  "lr": 0.001,
+  "base": 16,
+  "seed": 1234,
+  "device": "cuda",
+  "tag": "mix_on",
+  "aux_frac": 0.35,
+  "ctc_root": "/tmp/ctc/extracted",
+  "aux_max_frames": 40,
+  "early_stop": true,
+  "eval_every": 250,
+  "patience": 8,
+  "only": null,
+  "out": null
+ },
+ "provenance": {
+  "dataset": "Fluo-N3DH-CE",
+  "source_url": "http://data.celltrackingchallenge.net/training-datasets/Fluo-N3DH-CE.zip",
+  "home": "http://celltrackingchallenge.net/",
+  "license": "CTC Conditions of use (custom terms; not a Creative-Commons license) \u2014 non-CTC-related use needs organizer permission, cloning forbidden",
+  "license_url": "https://celltrackingchallenge.net/datasets/",
+  "citation": "Ulman V. et al., 'An objective comparison of cell-tracking algorithms', Nature Methods 14:1141-1152, 2017; Maska M. et al., 'The Cell Tracking Challenge: 10 years of objective benchmarking', Nature Methods 20:1010-1020, 2023.",
+  "redistributable": false,
+  "offline_bundleable": false,
+  "annotation": "TRA gold truth (full lineage markers) \u2014 dense point GT per frame",
+  "voxel_spacing_um_zyx": [
+   1.0,
+   0.09,
+   0.09
+  ],
+  "status": "fetch-only (bytes never bundled or committed)",
+  "sequences": [
+   {
+    "name": "CTC:Fluo-N3DH-CE:01",
+    "n_frames": 40,
+    "n_labels": 4928,
+    "density_min_max": [
+     4,
+     362
+    ]
+   },
+   {
+    "name": "CTC:Fluo-N3DH-CE:02",
+    "n_frames": 40,
+    "n_labels": 4771,
+    "density_min_max": [
+     2,
+     360
+    ]
+   }
+  ],
+  "downloaded_locally": true,
+  "non_ctc_use_requires_permission": true,
+  "promotion_blocked": true,
+  "promotion_blocked_reason": "CTC conditions 3 (non-CTC-related scientific use needs organizer permission) & 5 (cloning/annotations forbidden) => cannot ship a CTC-trained detector to this Kaggle competition without explicit CTC-organizer permission, and cannot bundle CTC data offline."
+ }
+}

@@ -1,0 +1,323 @@
+{
+  "folds": [
+    {
+      "lineage_holdout": "44b6",
+      "held_out": [
+        "44b6_0113de3b",
+        "44b6_0b24845f"
+      ],
+      "train_families": [
+        "6bba_05b6850b",
+        "6bba_05db0fb1"
+      ],
+      "n_train_labels": 2090,
+      "residual_lineage_leak": false,
+      "loss": "masked",
+      "steps_ran": 3750,
+      "chosen_step": 1750,
+      "best_val": 0.048096,
+      "final_train_loss": 0.049071,
+      "stopped_early": true,
+      "seconds": 470.0,
+      "loss_curve": [
+        {
+          "step": 250,
+          "train": 0.087324,
+          "val": 0.07891
+        },
+        {
+          "step": 500,
+          "train": 0.072197,
+          "val": 0.0681
+        },
+        {
+          "step": 750,
+          "train": 0.065233,
+          "val": 0.063584
+        },
+        {
+          "step": 1000,
+          "train": 0.063014,
+          "val": 0.059458
+        },
+        {
+          "step": 1250,
+          "train": 0.062268,
+          "val": 0.054275
+        },
+        {
+          "step": 1500,
+          "train": 0.05753,
+          "val": 0.056246
+        },
+        {
+          "step": 1750,
+          "train": 0.055889,
+          "val": 0.048096
+        },
+        {
+          "step": 2000,
+          "train": 0.056229,
+          "val": 0.06586
+        },
+        {
+          "step": 2250,
+          "train": 0.056691,
+          "val": 0.07165
+        },
+        {
+          "step": 2500,
+          "train": 0.055828,
+          "val": 0.053282
+        },
+        {
+          "step": 2750,
+          "train": 0.05313,
+          "val": 0.051413
+        },
+        {
+          "step": 3000,
+          "train": 0.051037,
+          "val": 0.050029
+        },
+        {
+          "step": 3250,
+          "train": 0.053423,
+          "val": 0.051336
+        },
+        {
+          "step": 3500,
+          "train": 0.048393,
+          "val": 0.048504
+        },
+        {
+          "step": 3750,
+          "train": 0.047495,
+          "val": 0.048956
+        }
+      ],
+      "weights": "/workspaces/ai-dev-control-plane/.targets/biohub-claude/experiments/sot3038/weights/aug/44b6.pt"
+    },
+    {
+      "lineage_holdout": "6bba",
+      "held_out": [
+        "6bba_05b6850b",
+        "6bba_05db0fb1"
+      ],
+      "train_families": [
+        "44b6_0113de3b",
+        "44b6_0b24845f"
+      ],
+      "n_train_labels": 103,
+      "residual_lineage_leak": false,
+      "loss": "masked",
+      "steps_ran": 8000,
+      "chosen_step": 8000,
+      "best_val": 0.031384,
+      "final_train_loss": 0.02572,
+      "stopped_early": false,
+      "seconds": 1010.9,
+      "loss_curve": [
+        {
+          "step": 250,
+          "train": 0.07411,
+          "val": 0.058343
+        },
+        {
+          "step": 500,
+          "train": 0.059015,
+          "val": 0.054713
+        },
+        {
+          "step": 750,
+          "train": 0.054229,
+          "val": 0.046864
+        },
+        {
+          "step": 1000,
+          "train": 0.051522,
+          "val": 0.044955
+        },
+        {
+          "step": 1250,
+          "train": 0.046679,
+          "val": 0.047415
+        },
+        {
+          "step": 1500,
+          "train": 0.046733,
+          "val": 0.047409
+        },
+        {
+          "step": 1750,
+          "train": 0.044595,
+          "val": 0.046193
+        },
+        {
+          "step": 2000,
+          "train": 0.043211,
+          "val": 0.041954
+        },
+        {
+          "step": 2250,
+          "train": 0.041524,
+          "val": 0.043262
+        },
+        {
+          "step": 2500,
+          "train": 0.037995,
+          "val": 0.04491
+        },
+        {
+          "step": 2750,
+          "train": 0.039861,
+          "val": 0.053694
+        },
+        {
+          "step": 3000,
+          "train": 0.040868,
+          "val": 0.050501
+        },
+        {
+          "step": 3250,
+          "train": 0.037634,
+          "val": 0.054643
+        },
+        {
+          "step": 3500,
+          "train": 0.039662,
+          "val": 0.045183
+        },
+        {
+          "step": 3750,
+          "train": 0.03256,
+          "val": 0.041185
+        },
+        {
+          "step": 4000,
+          "train": 0.033467,
+          "val": 0.0521
+        },
+        {
+          "step": 4250,
+          "train": 0.037436,
+          "val": 0.04716
+        },
+        {
+          "step": 4500,
+          "train": 0.034828,
+          "val": 0.03971
+        },
+        {
+          "step": 4750,
+          "train": 0.034591,
+          "val": 0.04392
+        },
+        {
+          "step": 5000,
+          "train": 0.035312,
+          "val": 0.03543
+        },
+        {
+          "step": 5250,
+          "train": 0.03573,
+          "val": 0.041336
+        },
+        {
+          "step": 5500,
+          "train": 0.033511,
+          "val": 0.041521
+        },
+        {
+          "step": 5750,
+          "train": 0.030649,
+          "val": 0.037201
+        },
+        {
+          "step": 6000,
+          "train": 0.032749,
+          "val": 0.054024
+        },
+        {
+          "step": 6250,
+          "train": 0.033445,
+          "val": 0.052611
+        },
+        {
+          "step": 6500,
+          "train": 0.030246,
+          "val": 0.032446
+        },
+        {
+          "step": 6750,
+          "train": 0.03201,
+          "val": 0.036466
+        },
+        {
+          "step": 7000,
+          "train": 0.03014,
+          "val": 0.034684
+        },
+        {
+          "step": 7250,
+          "train": 0.030438,
+          "val": 0.034523
+        },
+        {
+          "step": 7500,
+          "train": 0.028527,
+          "val": 0.043081
+        },
+        {
+          "step": 7750,
+          "train": 0.028474,
+          "val": 0.036386
+        },
+        {
+          "step": 8000,
+          "train": 0.027266,
+          "val": 0.031384
+        }
+      ],
+      "weights": "/workspaces/ai-dev-control-plane/.targets/biohub-claude/experiments/sot3038/weights/aug/6bba.pt"
+    }
+  ],
+  "config": {
+    "steps": 8000,
+    "batch": 2,
+    "lr": 0.001,
+    "base": 16,
+    "seed": 1234,
+    "device": "cuda",
+    "tag": "aug",
+    "early_stop": true,
+    "eval_every": 250,
+    "patience": 8,
+    "only": null,
+    "out": null,
+    "no_aug": false,
+    "mixup_prob": 0.5,
+    "mixup_alpha": 2.0,
+    "div_prob": 0.5,
+    "div_fraction": 0.3,
+    "div_max": 12
+  },
+  "aug_cfg": {
+    "enabled": true,
+    "mixup_prob": 0.5,
+    "mixup_alpha": 2.0,
+    "div_prob": 0.5,
+    "div_fraction": 0.3,
+    "div_max": 12,
+    "div_offset_zyx": [
+      2.0,
+      8.0,
+      8.0
+    ],
+    "div_copy_radius_zyx": [
+      2,
+      5,
+      5
+    ]
+  }
+}

@@ -227,11 +227,26 @@ explore-first / 行き詰まり検知バナー発火（実LB 順位が横ばい�
   - **含意**: 密度regime covariate（median_knn/over-detection 比）では family-mix 壁は破れない。**per-sequence の検出品質（誤検出/取りこぼしの直接推定）** という別軸の GT-free 信号が要る。加えて借り物重みは汚染（真 leak-free=SOT-3036 0.2749≪0.676）なので 4/4 が閉じても昇格根拠にならない。champion byte 不変（sha256 `f2b1076…6522fc`）・Kaggle 提出なし。詳細: `docs/ai/sot-3037-regime-conditional-detect.md` / `experiments/sot3037/`。
   - champion byte 不変（sha256 `f2b1076…6522fc`）。Kaggle 提出なし。詳細: `docs/ai/sot-3036-converged-detector-lineage-cv.md` / `experiments/sot3036/`。
 
+- **D3【SOT-3039】CTC 外部 GT（Fluo-N3DH-CE）を補助学習データに蒸留 → REJECT（champion 未達）だが D3 仮説を決定的に確証** — 2026-08-23。
+  D1 harness を **import して byte 一致再利用**（`experiments/sot3039/train_mix.py`←`sot3036/train_lineage.py`）。同一seed A/B の唯一変数 `--aux-frac`:
+  OFF(0.0)=biohub のみ＝D1 baseline / ON(0.35)=CTC aux（C. elegans 胚・疎→密 span、40frame×2seq＝**9699 aux labels/fold**、密度 **2→362 cells/frame**）。OFF は D1 を **完全再現**（micro 0.2749）。
+  | arm | micro_adj | 44b6_0113de3b | 44b6_0b24845f | 6bba_05b6850b | 6bba_05db0fb1 |
+  | --- | --- | --- | --- | --- | --- |
+  | champion(古典) | **0.6760** | 0.908 | 0.694 | 0.575 | 0.748 |
+  | mix_off(D1) | 0.2749 | 0.871 | 0.564 | **0.000** | 0.416 |
+  | mix_on(CTC aux) | **0.5687** | 0.792 | 0.482 | **0.551** | 0.576 |
+  | Δ ON−OFF | **+0.294** | −0.079 | −0.082 | **+0.551** | +0.160 |
+  - **D3 は効く・機序は予測通り**: CTC aux で leak-free micro が**約2倍**（0.2749→0.5687 = +0.294）。主因は **密度崩壊の修復** 6bba_05b6850b **0.000→0.551**（検出数 **169302→27724**）＋ 6bba_05db0fb1 +0.16。D1 の壁＝学習データ密度coverage を定量確証。
+  - **champion 未達 → REJECT（byte 不変）**: 0.5687<0.676、かつ疎 44b6 を退行（単一 global 動作点が密度側へ寄る＝**coverage 問題を除いた後の純 operating-point 壁**）。D1→champion gap の **~73%**、汚染 borrowed-weights 上界 0.81 への **~40%** を **無汚染（自前・leak-free・借り物重みなし）**で回収。
+  - **license/exec（是正）**: Fluo-N3DH-CE は **CC BY ではない**（一次情報 celltrackingchallenge.net/datasets/「Conditions of use」を再確認、"CC BY" 記載なし）。**条件3=非CTC科学利用は主催者の明示許諾が必要（未取得）／条件5=データ・注釈の複製禁止** ⇒ 本コンペでは **fetch-only かつ promotion-blocked**（redistributable=False / offline-bundleable=False）。3.43GB のローカルDLは leak-free 研究A/B計測のみで CTC bytes は非commit・非同梱。champion 不変で exec_compat gate pass、loader は dependency-lazy＋data-optional。この是正は REJECT を**強化**（CVが勝っても許諾なしでは出荷不可）。
+  - **含意 / 次軸**: D3 は正しいレバーとして**保持**。次は **D2 regime-conditional/per-lineage 動作点（＋sparse 44b6 古典fallback）を CTC-aux substrate の上で**（密度崩壊は既に解消＝残差は純動作点問題）。副次: 外部GT 増量・CTC voxel 異方性の biohub spacing への resample。
+  - champion byte 不変（sha256 `f2b1076…6522fc`）。Kaggle 提出なし。詳細: `docs/ai/sot-3039-ctc-external-gt.md` / `src/biohub_tracking/external_gt.py` / `experiments/sot3039/`。
+
 ---
 
 ## 5. 参照
 
-- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（115 エントリ・全軸の result/hypothesis/evidence）
+- **機械可読台帳**: `docs/ai/experiment_ledger.jsonl`（116 エントリ・全軸の result/hypothesis/evidence）
 - **champion**: `champion/config.json`（sha256 `f2b1076…6522fc`）, `champion/README.md`
 - **主要 sot-*.md**:
   - 学習検出: `sot-2993`（自前学習 0.6217）※本文中では sot-2848/2863 の検出器 A/B も参照

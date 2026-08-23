@@ -1,0 +1,849 @@
+{
+  "tag": "screen",
+  "split": "leave-one-LINEAGE-out (leak-free; SOT-3015)",
+  "committed_threshold": 0.5,
+  "noise_band": 0.003,
+  "reference": {
+    "champion_micro_adj": 0.676,
+    "sot2993_video_out_undertrained_micro_adj": 0.6217,
+    "borrowed_weights_contaminated_upper_bound": 0.81
+  },
+  "champion_cv": {
+    "micro_adj_edge_jaccard": 0.676,
+    "micro_edge_jaccard": 0.696,
+    "macro_adj_edge_jaccard": 0.731,
+    "lineage_macro_adj": 0.7351,
+    "division_jaccard": 0.0,
+    "division_measurable": true,
+    "division_term": 0.0,
+    "score": 0.676,
+    "by_lineage": {
+      "44b6": 0.7998,
+      "6bba": 0.6705
+    },
+    "by_lineage_weight_share": {
+      "44b6": 0.0424,
+      "6bba": 0.9576
+    },
+    "representativeness": {
+      "dominant_lineage": "6bba",
+      "dominant_lineage_weight_share": 0.9576,
+      "micro_lineage_macro_gap": 0.0591,
+      "family_mix_sensitive": true,
+      "public_lb_best": 0.624,
+      "cv_public_order_consistent": true,
+      "cv_public_same_magnitude": true
+    },
+    "per_dataset": [
+      {
+        "name": "44b6_0113de3b",
+        "lineage": "44b6",
+        "edge_tp": 48,
+        "edge_fp": 2,
+        "edge_fn": 2,
+        "edge_jaccard": 0.9231,
+        "adjusted_edge_jaccard": 0.9078,
+        "division_tp": 0,
+        "division_fp": 0,
+        "division_fn": 0,
+        "pred_nodes": 30022,
+        "n_true": 25755.0,
+        "weight": 52
+      },
+      {
+        "name": "44b6_0b24845f",
+        "lineage": "44b6",
+        "edge_tp": 37,
+        "edge_fp": 4,
+        "edge_fn": 12,
+        "edge_jaccard": 0.6981,
+        "adjusted_edge_jaccard": 0.6938,
+        "division_tp": 0,
+        "division_fp": 0,
+        "division_fn": 0,
+        "pred_nodes": 34818,
+        "n_true": 32795.0,
+        "weight": 53
+      },
+      {
+        "name": "6bba_05b6850b",
+        "lineage": "6bba",
+        "edge_tp": 657,
+        "edge_fp": 214,
+        "edge_fn": 188,
+        "edge_jaccard": 0.6204,
+        "adjusted_edge_jaccard": 0.5748,
+        "division_tp": 0,
+        "division_fp": 0,
+        "division_fn": 0,
+        "pred_nodes": 11039,
+        "n_true": 6362.0,
+        "weight": 1059
+      },
+      {
+        "name": "6bba_05db0fb1",
+        "lineage": "6bba",
+        "edge_tp": 982,
+        "edge_fp": 130,
+        "edge_fn": 201,
+        "edge_jaccard": 0.7479,
+        "adjusted_edge_jaccard": 0.7477,
+        "division_tp": 0,
+        "division_fp": 0,
+        "division_fn": 3,
+        "pred_nodes": 69961,
+        "n_true": 69800.0,
+        "weight": 1313
+      }
+    ]
+  },
+  "committed_cv": {
+    "converged": {
+      "micro_adj_edge_jaccard": 0.2749,
+      "micro_edge_jaccard": 0.5345,
+      "macro_adj_edge_jaccard": 0.4628,
+      "lineage_macro_adj": 0.4824,
+      "division_jaccard": 0.0,
+      "division_measurable": true,
+      "division_term": 0.0,
+      "score": 0.2749,
+      "by_lineage": {
+        "44b6": 0.7078,
+        "6bba": 0.2571
+      },
+      "by_lineage_weight_share": {
+        "44b6": 0.0395,
+        "6bba": 0.9605
+      },
+      "representativeness": {
+        "dominant_lineage": "6bba",
+        "dominant_lineage_weight_share": 0.9605,
+        "micro_lineage_macro_gap": 0.2075,
+        "family_mix_sensitive": true,
+        "public_lb_best": 0.624,
+        "cv_public_order_consistent": false,
+        "cv_public_same_magnitude": false
+      },
+      "per_dataset": [
+        {
+          "name": "44b6_0113de3b",
+          "lineage": "44b6",
+          "edge_tp": 48,
+          "edge_fp": 2,
+          "edge_fn": 2,
+          "edge_jaccard": 0.9231,
+          "adjusted_edge_jaccard": 0.8711,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 0,
+          "pred_nodes": 40269,
+          "n_true": 25755.0,
+          "weight": 52
+        },
+        {
+          "name": "44b6_0b24845f",
+          "lineage": "44b6",
+          "edge_tp": 37,
+          "edge_fp": 10,
+          "edge_fn": 12,
+          "edge_jaccard": 0.6271,
+          "adjusted_edge_jaccard": 0.5639,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 0,
+          "pred_nodes": 65878,
+          "n_true": 32795.0,
+          "weight": 59
+        },
+        {
+          "name": "6bba_05b6850b",
+          "lineage": "6bba",
+          "edge_tp": 634,
+          "edge_fp": 187,
+          "edge_fn": 211,
+          "edge_jaccard": 0.6143,
+          "adjusted_edge_jaccard": 0.0,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 0,
+          "pred_nodes": 161052,
+          "n_true": 6362.0,
+          "weight": 1032
+        },
+        {
+          "name": "6bba_05db0fb1",
+          "lineage": "6bba",
+          "edge_tp": 783,
+          "edge_fp": 484,
+          "edge_fn": 400,
+          "edge_jaccard": 0.4697,
+          "adjusted_edge_jaccard": 0.4163,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 3,
+          "pred_nodes": 149177,
+          "n_true": 69800.0,
+          "weight": 1667
+        }
+      ]
+    },
+    "undertrained": {
+      "micro_adj_edge_jaccard": 0.2235,
+      "micro_edge_jaccard": 0.4811,
+      "macro_adj_edge_jaccard": 0.4512,
+      "lineage_macro_adj": 0.4694,
+      "division_jaccard": 0.0,
+      "division_measurable": true,
+      "division_term": 0.0,
+      "score": 0.2235,
+      "by_lineage": {
+        "44b6": 0.735,
+        "6bba": 0.2038
+      },
+      "by_lineage_weight_share": {
+        "44b6": 0.0372,
+        "6bba": 0.9628
+      },
+      "representativeness": {
+        "dominant_lineage": "6bba",
+        "dominant_lineage_weight_share": 0.9628,
+        "micro_lineage_macro_gap": 0.2459,
+        "family_mix_sensitive": true,
+        "public_lb_best": 0.624,
+        "cv_public_order_consistent": false,
+        "cv_public_same_magnitude": false
+      },
+      "per_dataset": [
+        {
+          "name": "44b6_0113de3b",
+          "lineage": "44b6",
+          "edge_tp": 48,
+          "edge_fp": 2,
+          "edge_fn": 2,
+          "edge_jaccard": 0.9231,
+          "adjusted_edge_jaccard": 0.8853,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 0,
+          "pred_nodes": 36284,
+          "n_true": 25755.0,
+          "weight": 52
+        },
+        {
+          "name": "44b6_0b24845f",
+          "lineage": "44b6",
+          "edge_tp": 35,
+          "edge_fp": 6,
+          "edge_fn": 14,
+          "edge_jaccard": 0.6364,
+          "adjusted_edge_jaccard": 0.5928,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 0,
+          "pred_nodes": 55237,
+          "n_true": 32795.0,
+          "weight": 55
+        },
+        {
+          "name": "6bba_05b6850b",
+          "lineage": "6bba",
+          "edge_tp": 655,
+          "edge_fp": 197,
+          "edge_fn": 190,
+          "edge_jaccard": 0.6286,
+          "adjusted_edge_jaccard": 0.0,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 0,
+          "pred_nodes": 192867,
+          "n_true": 6362.0,
+          "weight": 1042
+        },
+        {
+          "name": "6bba_05db0fb1",
+          "lineage": "6bba",
+          "edge_tp": 647,
+          "edge_fp": 547,
+          "edge_fn": 536,
+          "edge_jaccard": 0.374,
+          "adjusted_edge_jaccard": 0.3265,
+          "division_tp": 0,
+          "division_fp": 0,
+          "division_fn": 3,
+          "pred_nodes": 158424,
+          "n_true": 69800.0,
+          "weight": 1730
+        }
+      ]
+    }
+  },
+  "diagnostic_sweep": {
+    "converged": {
+      "0.3": {
+        "micro_adj_edge_jaccard": 0.2669,
+        "micro_edge_jaccard": 0.525,
+        "macro_adj_edge_jaccard": 0.4238,
+        "lineage_macro_adj": 0.442,
+        "division_jaccard": 0.0,
+        "division_measurable": true,
+        "division_term": 0.0,
+        "score": 0.2669,
+        "by_lineage": {
+          "44b6": 0.6317,
+          "6bba": 0.2524
+        },
+        "by_lineage_weight_share": {
+          "44b6": 0.0383,
+          "6bba": 0.9617
+        },
+        "representativeness": {
+          "dominant_lineage": "6bba",
+          "dominant_lineage_weight_share": 0.9617,
+          "micro_lineage_macro_gap": 0.1751,
+          "family_mix_sensitive": true,
+          "public_lb_best": 0.624,
+          "cv_public_order_consistent": false,
+          "cv_public_same_magnitude": false
+        },
+        "per_dataset": [
+          {
+            "name": "44b6_0113de3b",
+            "lineage": "44b6",
+            "edge_tp": 49,
+            "edge_fp": 1,
+            "edge_fn": 1,
+            "edge_jaccard": 0.9608,
+            "adjusted_edge_jaccard": 0.7694,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 77055,
+            "n_true": 25755.0,
+            "weight": 51
+          },
+          {
+            "name": "44b6_0b24845f",
+            "lineage": "44b6",
+            "edge_tp": 36,
+            "edge_fp": 12,
+            "edge_fn": 13,
+            "edge_jaccard": 0.5902,
+            "adjusted_edge_jaccard": 0.5165,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 73739,
+            "n_true": 32795.0,
+            "weight": 61
+          },
+          {
+            "name": "6bba_05b6850b",
+            "lineage": "6bba",
+            "edge_tp": 627,
+            "edge_fp": 232,
+            "edge_fn": 218,
+            "edge_jaccard": 0.5822,
+            "adjusted_edge_jaccard": 0.0,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 165737,
+            "n_true": 6362.0,
+            "weight": 1077
+          },
+          {
+            "name": "6bba_05db0fb1",
+            "lineage": "6bba",
+            "edge_tp": 822,
+            "edge_fp": 550,
+            "edge_fn": 361,
+            "edge_jaccard": 0.4743,
+            "adjusted_edge_jaccard": 0.4092,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 3,
+            "pred_nodes": 165580,
+            "n_true": 69800.0,
+            "weight": 1733
+          }
+        ]
+      },
+      "0.5": {
+        "micro_adj_edge_jaccard": 0.2749,
+        "micro_edge_jaccard": 0.5345,
+        "macro_adj_edge_jaccard": 0.4628,
+        "lineage_macro_adj": 0.4824,
+        "division_jaccard": 0.0,
+        "division_measurable": true,
+        "division_term": 0.0,
+        "score": 0.2749,
+        "by_lineage": {
+          "44b6": 0.7078,
+          "6bba": 0.2571
+        },
+        "by_lineage_weight_share": {
+          "44b6": 0.0395,
+          "6bba": 0.9605
+        },
+        "representativeness": {
+          "dominant_lineage": "6bba",
+          "dominant_lineage_weight_share": 0.9605,
+          "micro_lineage_macro_gap": 0.2075,
+          "family_mix_sensitive": true,
+          "public_lb_best": 0.624,
+          "cv_public_order_consistent": false,
+          "cv_public_same_magnitude": false
+        },
+        "per_dataset": [
+          {
+            "name": "44b6_0113de3b",
+            "lineage": "44b6",
+            "edge_tp": 48,
+            "edge_fp": 2,
+            "edge_fn": 2,
+            "edge_jaccard": 0.9231,
+            "adjusted_edge_jaccard": 0.8711,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 40269,
+            "n_true": 25755.0,
+            "weight": 52
+          },
+          {
+            "name": "44b6_0b24845f",
+            "lineage": "44b6",
+            "edge_tp": 37,
+            "edge_fp": 10,
+            "edge_fn": 12,
+            "edge_jaccard": 0.6271,
+            "adjusted_edge_jaccard": 0.5639,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 65878,
+            "n_true": 32795.0,
+            "weight": 59
+          },
+          {
+            "name": "6bba_05b6850b",
+            "lineage": "6bba",
+            "edge_tp": 634,
+            "edge_fp": 187,
+            "edge_fn": 211,
+            "edge_jaccard": 0.6143,
+            "adjusted_edge_jaccard": 0.0,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 161052,
+            "n_true": 6362.0,
+            "weight": 1032
+          },
+          {
+            "name": "6bba_05db0fb1",
+            "lineage": "6bba",
+            "edge_tp": 783,
+            "edge_fp": 484,
+            "edge_fn": 400,
+            "edge_jaccard": 0.4697,
+            "adjusted_edge_jaccard": 0.4163,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 3,
+            "pred_nodes": 149177,
+            "n_true": 69800.0,
+            "weight": 1667
+          }
+        ]
+      },
+      "0.7": {
+        "micro_adj_edge_jaccard": 0.4072,
+        "micro_edge_jaccard": 0.3956,
+        "macro_adj_edge_jaccard": 0.5295,
+        "lineage_macro_adj": 0.5193,
+        "division_jaccard": 0.0,
+        "division_measurable": true,
+        "division_term": 0.0,
+        "score": 0.4072,
+        "by_lineage": {
+          "44b6": 0.6424,
+          "6bba": 0.3963
+        },
+        "by_lineage_weight_share": {
+          "44b6": 0.0445,
+          "6bba": 0.9555
+        },
+        "representativeness": {
+          "dominant_lineage": "6bba",
+          "dominant_lineage_weight_share": 0.9555,
+          "micro_lineage_macro_gap": 0.1121,
+          "family_mix_sensitive": true,
+          "public_lb_best": 0.624,
+          "cv_public_order_consistent": false,
+          "cv_public_same_magnitude": true
+        },
+        "per_dataset": [
+          {
+            "name": "44b6_0113de3b",
+            "lineage": "44b6",
+            "edge_tp": 34,
+            "edge_fp": 2,
+            "edge_fn": 16,
+            "edge_jaccard": 0.6538,
+            "adjusted_edge_jaccard": 0.6712,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 18935,
+            "n_true": 25755.0,
+            "weight": 52
+          },
+          {
+            "name": "44b6_0b24845f",
+            "lineage": "44b6",
+            "edge_tp": 33,
+            "edge_fp": 5,
+            "edge_fn": 16,
+            "edge_jaccard": 0.6111,
+            "adjusted_edge_jaccard": 0.6146,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 30896,
+            "n_true": 32795.0,
+            "weight": 54
+          },
+          {
+            "name": "6bba_05b6850b",
+            "lineage": "6bba",
+            "edge_tp": 472,
+            "edge_fp": 90,
+            "edge_fn": 373,
+            "edge_jaccard": 0.5048,
+            "adjusted_edge_jaccard": 0.5265,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 3624,
+            "n_true": 6362.0,
+            "weight": 935
+          },
+          {
+            "name": "6bba_05db0fb1",
+            "lineage": "6bba",
+            "edge_tp": 404,
+            "edge_fp": 160,
+            "edge_fn": 779,
+            "edge_jaccard": 0.3008,
+            "adjusted_edge_jaccard": 0.3056,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 3,
+            "pred_nodes": 58745,
+            "n_true": 69800.0,
+            "weight": 1343
+          }
+        ]
+      }
+    },
+    "undertrained": {
+      "0.3": {
+        "micro_adj_edge_jaccard": 0.2323,
+        "micro_edge_jaccard": 0.493,
+        "macro_adj_edge_jaccard": 0.4041,
+        "lineage_macro_adj": 0.4239,
+        "division_jaccard": 0.0,
+        "division_measurable": true,
+        "division_term": 0.0,
+        "score": 0.2323,
+        "by_lineage": {
+          "44b6": 0.6306,
+          "6bba": 0.2172
+        },
+        "by_lineage_weight_share": {
+          "44b6": 0.0367,
+          "6bba": 0.9633
+        },
+        "representativeness": {
+          "dominant_lineage": "6bba",
+          "dominant_lineage_weight_share": 0.9633,
+          "micro_lineage_macro_gap": 0.1915,
+          "family_mix_sensitive": true,
+          "public_lb_best": 0.624,
+          "cv_public_order_consistent": false,
+          "cv_public_same_magnitude": false
+        },
+        "per_dataset": [
+          {
+            "name": "44b6_0113de3b",
+            "lineage": "44b6",
+            "edge_tp": 48,
+            "edge_fp": 2,
+            "edge_fn": 2,
+            "edge_jaccard": 0.9231,
+            "adjusted_edge_jaccard": 0.7234,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 81469,
+            "n_true": 25755.0,
+            "weight": 52
+          },
+          {
+            "name": "44b6_0b24845f",
+            "lineage": "44b6",
+            "edge_tp": 35,
+            "edge_fp": 9,
+            "edge_fn": 14,
+            "edge_jaccard": 0.6034,
+            "adjusted_edge_jaccard": 0.5473,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 63298,
+            "n_true": 32795.0,
+            "weight": 58
+          },
+          {
+            "name": "6bba_05b6850b",
+            "lineage": "6bba",
+            "edge_tp": 647,
+            "edge_fp": 229,
+            "edge_fn": 198,
+            "edge_jaccard": 0.6024,
+            "adjusted_edge_jaccard": 0.0,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 207069,
+            "n_true": 6362.0,
+            "weight": 1074
+          },
+          {
+            "name": "6bba_05db0fb1",
+            "lineage": "6bba",
+            "edge_tp": 747,
+            "edge_fp": 629,
+            "edge_fn": 436,
+            "edge_jaccard": 0.4123,
+            "adjusted_edge_jaccard": 0.3459,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 3,
+            "pred_nodes": 182202,
+            "n_true": 69800.0,
+            "weight": 1812
+          }
+        ]
+      },
+      "0.5": {
+        "micro_adj_edge_jaccard": 0.2235,
+        "micro_edge_jaccard": 0.4811,
+        "macro_adj_edge_jaccard": 0.4512,
+        "lineage_macro_adj": 0.4694,
+        "division_jaccard": 0.0,
+        "division_measurable": true,
+        "division_term": 0.0,
+        "score": 0.2235,
+        "by_lineage": {
+          "44b6": 0.735,
+          "6bba": 0.2038
+        },
+        "by_lineage_weight_share": {
+          "44b6": 0.0372,
+          "6bba": 0.9628
+        },
+        "representativeness": {
+          "dominant_lineage": "6bba",
+          "dominant_lineage_weight_share": 0.9628,
+          "micro_lineage_macro_gap": 0.2459,
+          "family_mix_sensitive": true,
+          "public_lb_best": 0.624,
+          "cv_public_order_consistent": false,
+          "cv_public_same_magnitude": false
+        },
+        "per_dataset": [
+          {
+            "name": "44b6_0113de3b",
+            "lineage": "44b6",
+            "edge_tp": 48,
+            "edge_fp": 2,
+            "edge_fn": 2,
+            "edge_jaccard": 0.9231,
+            "adjusted_edge_jaccard": 0.8853,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 36284,
+            "n_true": 25755.0,
+            "weight": 52
+          },
+          {
+            "name": "44b6_0b24845f",
+            "lineage": "44b6",
+            "edge_tp": 35,
+            "edge_fp": 6,
+            "edge_fn": 14,
+            "edge_jaccard": 0.6364,
+            "adjusted_edge_jaccard": 0.5928,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 55237,
+            "n_true": 32795.0,
+            "weight": 55
+          },
+          {
+            "name": "6bba_05b6850b",
+            "lineage": "6bba",
+            "edge_tp": 655,
+            "edge_fp": 197,
+            "edge_fn": 190,
+            "edge_jaccard": 0.6286,
+            "adjusted_edge_jaccard": 0.0,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 192867,
+            "n_true": 6362.0,
+            "weight": 1042
+          },
+          {
+            "name": "6bba_05db0fb1",
+            "lineage": "6bba",
+            "edge_tp": 647,
+            "edge_fp": 547,
+            "edge_fn": 536,
+            "edge_jaccard": 0.374,
+            "adjusted_edge_jaccard": 0.3265,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 3,
+            "pred_nodes": 158424,
+            "n_true": 69800.0,
+            "weight": 1730
+          }
+        ]
+      },
+      "0.7": {
+        "micro_adj_edge_jaccard": 0.3509,
+        "micro_edge_jaccard": 0.3369,
+        "macro_adj_edge_jaccard": 0.3352,
+        "lineage_macro_adj": 0.3181,
+        "division_jaccard": 0.0,
+        "division_measurable": true,
+        "division_term": 0.0,
+        "score": 0.3509,
+        "by_lineage": {
+          "44b6": 0.2823,
+          "6bba": 0.3539
+        },
+        "by_lineage_weight_share": {
+          "44b6": 0.043,
+          "6bba": 0.957
+        },
+        "representativeness": {
+          "dominant_lineage": "6bba",
+          "dominant_lineage_weight_share": 0.957,
+          "micro_lineage_macro_gap": 0.0327,
+          "family_mix_sensitive": false,
+          "public_lb_best": 0.624,
+          "cv_public_order_consistent": false,
+          "cv_public_same_magnitude": true
+        },
+        "per_dataset": [
+          {
+            "name": "44b6_0113de3b",
+            "lineage": "44b6",
+            "edge_tp": 6,
+            "edge_fp": 0,
+            "edge_fn": 44,
+            "edge_jaccard": 0.12,
+            "adjusted_edge_jaccard": 0.1276,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 9401,
+            "n_true": 25755.0,
+            "weight": 50
+          },
+          {
+            "name": "44b6_0b24845f",
+            "lineage": "44b6",
+            "edge_tp": 21,
+            "edge_fp": 1,
+            "edge_fn": 28,
+            "edge_jaccard": 0.42,
+            "adjusted_edge_jaccard": 0.437,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 19521,
+            "n_true": 32795.0,
+            "weight": 50
+          },
+          {
+            "name": "6bba_05b6850b",
+            "lineage": "6bba",
+            "edge_tp": 553,
+            "edge_fp": 97,
+            "edge_fn": 292,
+            "edge_jaccard": 0.587,
+            "adjusted_edge_jaccard": 0.6105,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 0,
+            "pred_nodes": 3825,
+            "n_true": 6362.0,
+            "weight": 942
+          },
+          {
+            "name": "6bba_05db0fb1",
+            "lineage": "6bba",
+            "edge_tp": 204,
+            "edge_fp": 102,
+            "edge_fn": 979,
+            "edge_jaccard": 0.1588,
+            "adjusted_edge_jaccard": 0.1659,
+            "division_tp": 0,
+            "division_fp": 0,
+            "division_fn": 3,
+            "pred_nodes": 38498,
+            "n_true": 69800.0,
+            "weight": 1285
+          }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "converged": {
+      "micro_adj_arm": 0.2749,
+      "micro_adj_champion": 0.676,
+      "micro_adj_delta": -0.4011,
+      "no_regression": false,
+      "per_family_delta": {
+        "44b6_0113de3b": -0.0367,
+        "44b6_0b24845f": -0.1299,
+        "6bba_05b6850b": -0.5748,
+        "6bba_05db0fb1": -0.3314
+      },
+      "decision": "REJECT"
+    },
+    "undertrained": {
+      "micro_adj_arm": 0.2235,
+      "micro_adj_champion": 0.676,
+      "micro_adj_delta": -0.4525,
+      "no_regression": false,
+      "per_family_delta": {
+        "44b6_0113de3b": -0.0225,
+        "44b6_0b24845f": -0.101,
+        "6bba_05b6850b": -0.5748,
+        "6bba_05db0fb1": -0.4212
+      },
+      "decision": "REJECT"
+    }
+  },
+  "overall_decision": "REJECT"
+}
